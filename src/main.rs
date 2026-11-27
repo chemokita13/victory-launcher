@@ -1,6 +1,7 @@
 mod hardware;
 mod validator;
 mod config;
+mod launcher;
 mod server;
 
 fn main() {

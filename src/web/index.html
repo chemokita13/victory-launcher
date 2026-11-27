@@ -407,9 +407,10 @@
         <div class="hero-info">
           <h1>Grand Theft Auto VI</h1>
           <p data-i18n="hero_desc">Running natively on Windows via decoupled Xbox Series X|S compatibility architecture.</p>
-          <div style="margin-top: 14px; display: flex; gap: 10px;">
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
             <span id="badge-hw-status" class="badge badge-ok" data-i18n="badge_hw_ready">✅ Hardware AVX2 Ready</span>
             <span id="badge-dump-status" class="badge badge-warn" data-i18n="badge_dump_checking">⏳ Verifying Dump...</span>
+            <span id="badge-engine-status" class="badge badge-warn">⏳ Checking victory.exe...</span>
           </div>
         </div>
         <div>
@@ -825,6 +826,35 @@
       }
     }
 
+    let lastValidatedDir = '';
+    let lastValidatedExePath = '';
+    let isGameActive = false;
+    let logPollTimer = null;
+    let lastLogIndex = 0;
+    let engineFound = false;
+
+    async function checkEngineStatus() {
+      try {
+        const res = await fetch('/api/engine');
+        if (res.ok) {
+          const data = await res.json();
+          const badge = document.getElementById('badge-engine-status');
+          engineFound = data.found;
+          if (data.found) {
+            badge.className = 'badge badge-ok';
+            badge.textContent = currentLang === 'es' ? '✅ Motor victory.exe Listo' : '✅ victory.exe Engine Ready';
+            log(`[ENGINE] VIctory core found at: ${data.path}`);
+          } else {
+            badge.className = 'badge badge-err';
+            badge.textContent = currentLang === 'es' ? '⚠️ Falta victory.exe' : '⚠️ victory.exe Missing';
+            log('[WARN] victory.exe not found in launcher folder. Place victory.exe in the same directory to run titles.', 'warn');
+          }
+        }
+      } catch (e) {
+        log('[WARN] Could not query engine status.', 'warn');
+      }
+    }
+
     async function validateDirectory(path) {
       if (!path) return;
       log(`[DUMP] Verifying path: ${path}...`);
@@ -839,11 +869,15 @@
           const details = document.getElementById('dump-details');
           const badge = document.getElementById('badge-dump-status');
           if (rep.is_valid) {
+            lastValidatedDir = path;
+            lastValidatedExePath = rep.executable_path || '';
             badge.className = 'badge badge-ok';
             badge.textContent = currentLang === 'es' ? '✅ Volcado Válido' : '✅ Valid Dump';
             details.innerHTML = `<strong>${rep.display_name || 'GTA VI'}</strong> (${rep.title_id || 'Xbox Series'})<br>Executable: <code>${rep.executable_name}</code> (${rep.companion_dlls_count} DLLs detected)`;
             log(`[DUMP] Valid package: ${rep.executable_name}`, 'success');
           } else {
+            lastValidatedDir = '';
+            lastValidatedExePath = '';
             badge.className = 'badge badge-err';
             badge.textContent = currentLang === 'es' ? '❌ Incompleto' : '❌ Incomplete Dump';
             details.innerHTML = `<span style="color:var(--red);">${rep.status_message}</span>`;
@@ -881,22 +915,128 @@
       }, 150);
     }
 
-    function launchGame() {
+    async function launchGame() {
       const btn = document.getElementById('btn-play');
+
+      // If game is currently running, this button acts as STOP
+      if (isGameActive) {
+        await stopGame();
+        return;
+      }
+
+      // Check if user has entered path
+      const dirInput = document.getElementById('input-game-dir').value.trim();
+      if (!dirInput) {
+        const msg = currentLang === 'es'
+          ? 'Por favor, introduce la ruta de tu volcado de juego primero.'
+          : 'Please enter your decrypted game dump folder first.';
+        alert(msg);
+        return;
+      }
+
+      if (!lastValidatedExePath) {
+        await validateDirectory(dirInput);
+        if (!lastValidatedExePath) {
+          const msg = currentLang === 'es'
+            ? 'No se ha detectado un ejecutable (.exe) válido en la carpeta seleccionada.'
+            : 'No valid game executable (.exe) detected in the selected folder.';
+          alert(msg);
+          return;
+        }
+      }
+
+      if (!engineFound) {
+        const errMsg = currentLang === 'es'
+          ? '⚠️ No se encontró victory.exe (motor de compatibilidad).\n\nPara ejecutar el juego necesitas colocar el archivo victory.exe en la misma carpeta donde está este launcher (victory-launcher.exe).'
+          : '⚠️ victory.exe (compatibility engine) was not found!\n\nTo run the title, you must place victory.exe in the same folder as this launcher (victory-launcher.exe).';
+        log(errMsg, 'err');
+        alert(errMsg);
+        return;
+      }
+
       btn.style.opacity = '0.5';
       btn.disabled = true;
       btn.innerHTML = '<span>⏳</span> ' + (currentLang === 'es' ? 'INICIANDO...' : 'STARTING...');
-      log(`[LAUNCH] Starting title with profile [${currentProfile}]...`);
-      log('[LAUNCH] Environment variables applied.');
-      log('[LAUNCH] Virtual package drives mounted (G:\\ and T:\\)...');
+      log(`[LAUNCH] Sending start request for profile [${currentProfile}]...`);
 
-      setTimeout(() => {
-        btn.style.opacity = '1';
+      try {
+        const res = await fetch('/api/launch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            game_dir: lastValidatedDir || dirInput,
+            executable_path: lastValidatedExePath,
+            profile: currentProfile
+          })
+        });
+
+        const data = await res.json();
         btn.disabled = false;
-        btn.innerHTML = '<span>⏹️</span> ' + (currentLang === 'es' ? 'DETENER' : 'STOP');
-        btn.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
-        log('[LAUNCH] Game process mapped (x86-64). Direct3D 12 swapchain active.', 'success');
-      }, 1500);
+        btn.style.opacity = '1';
+
+        if (data.success) {
+          isGameActive = true;
+          btn.innerHTML = '<span>⏹️</span> ' + (currentLang === 'es' ? 'DETENER' : 'STOP');
+          btn.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
+          log(`[LAUNCH] ${data.message}`, 'success');
+          
+          // Start real-time log polling
+          lastLogIndex = 0;
+          if (logPollTimer) clearInterval(logPollTimer);
+          logPollTimer = setInterval(pollLogs, 400);
+        } else {
+          isGameActive = false;
+          btn.innerHTML = '<span>▶</span> ' + (currentLang === 'es' ? 'INICIAR JUEGO' : 'LAUNCH GAME');
+          btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+          log(`[LAUNCH FAILED] ${data.message}`, 'err');
+          alert(data.message);
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.innerHTML = '<span>▶</span> ' + (currentLang === 'es' ? 'INICIAR JUEGO' : 'LAUNCH GAME');
+        btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        log(`[ERROR] Network error contacting launcher backend: ${e}`, 'err');
+      }
+    }
+
+    async function stopGame() {
+      const btn = document.getElementById('btn-play');
+      log('[PROCESS] Stopping game...', 'warn');
+      try {
+        await fetch('/api/stop', { method: 'POST' });
+      } catch (e) {}
+
+      if (logPollTimer) clearInterval(logPollTimer);
+      isGameActive = false;
+      btn.innerHTML = '<span>▶</span> ' + (currentLang === 'es' ? 'INICIAR JUEGO' : 'LAUNCH GAME');
+      btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      log('[PROCESS] Game stopped.', 'warn');
+    }
+
+    async function pollLogs() {
+      try {
+        const res = await fetch(`/api/logs?after=${lastLogIndex}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.logs && data.logs.length > 0) {
+            data.logs.forEach(line => {
+              const type = line.includes('[ERR]') ? 'err' : (line.includes('[WARN]') ? 'warn' : 'info');
+              log(line, type);
+            });
+            lastLogIndex = data.next_index;
+          }
+          if (!data.is_running && isGameActive) {
+            // Process terminated on its own
+            isGameActive = false;
+            if (logPollTimer) clearInterval(logPollTimer);
+            const btn = document.getElementById('btn-play');
+            btn.innerHTML = '<span>▶</span> ' + (currentLang === 'es' ? 'INICIAR JUEGO' : 'LAUNCH GAME');
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            log('[PROCESS] Game execution ended.', 'warn');
+          }
+        }
+      } catch (e) {}
     }
 
     function copyLogs() {
@@ -909,6 +1049,7 @@
       const savedLang = localStorage.getItem('victory_lang') || 'en';
       setLanguage(savedLang);
       fetchSystemData();
+      checkEngineStatus();
     };
   </script>
 </body>

@@ -49,7 +49,7 @@ pub fn probe_system() -> SystemReport {
         }
     };
 
-    // Query GPU info from Windows Registry or dxdiag fallback
+    // Query GPU info with true 64-bit VRAM and virtual display filter
     let (gpu_name, gpu_vram_gb) = query_primary_gpu();
 
     let mut recommendations = Vec::new();
@@ -106,12 +106,11 @@ pub fn probe_system() -> SystemReport {
         gpu_name: "Generic D3D12 GPU".into(),
         gpu_vram_gb: 16.0,
         is_compatible: true,
-        recommendations: vec!["Sistema simulado para desarrollo.".into()],
+        recommendations: vec!["Simulated environment for development.".into()],
     }
 }
 
 fn query_cpu_brand() -> String {
-    // Read processor name from registry
     #[cfg(windows)]
     {
         use std::process::Command;
@@ -136,37 +135,39 @@ fn query_primary_gpu() -> (String, f64) {
     #[cfg(windows)]
     {
         use std::process::Command;
-        // Use PowerShell to quickly query Win32_VideoController
+        // PowerShell command to query real 64-bit qwMemorySize and filter virtual adapters (Parsec, etc.)
+        let ps_code = r#"& {
+            $g = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*' -ErrorAction SilentlyContinue |
+                Where-Object { $_.DriverDesc -and $_.DriverDesc -notmatch 'Parsec|Virtual|Basic|Miracast|RDP|Remote' } |
+                ForEach-Object {
+                    $b = if ($_.'HardwareInformation.qwMemorySize') { [uint64]$_.'HardwareInformation.qwMemorySize' } else { [uint64]$_.'HardwareInformation.MemorySize' };
+                    [PSCustomObject]@{ Name = $_.DriverDesc; RAM = $b }
+                } | Sort-Object RAM -Descending | Select-Object -First 1;
+            if ($g) { $g | ConvertTo-Json -Compress }
+        }"#;
+
         if let Ok(output) = Command::new("powershell")
-            .args(["-NoProfile", "-Command", "Get-CimInstance Win32_VideoController | Select-Object -First 1 Name, AdapterRAM | ConvertTo-Json"])
+            .args(["-NoProfile", "-Command", ps_code])
             .output()
         {
             let text = String::from_utf8_lossy(&output.stdout);
-            if let Ok(val) = serde_json_from_str::<GpuQuery>(&text) {
-                let vram_gb = val.AdapterRAM.unwrap_or(0) as f64 / (1024.0 * 1024.0 * 1024.0);
-                return (val.Name.unwrap_or_else(|| "Direct3D 12 GPU".into()), vram_gb);
+            if let Some((name, vram_bytes)) = parse_gpu_json(&text) {
+                let vram_gb = vram_bytes as f64 / (1024.0 * 1024.0 * 1024.0);
+                if !name.is_empty() && vram_gb > 0.0 {
+                    return (name, vram_gb);
+                }
             }
         }
     }
     ("DirectX 12 Compatible GPU".into(), 16.0)
 }
 
-#[derive(Deserialize)]
-#[allow(non_snake_case)]
-struct GpuQuery {
-    Name: Option<String>,
-    AdapterRAM: Option<u64>,
-}
-
-fn serde_json_from_str<T: serde::de::DeserializeOwned>(s: &str) -> Result<T, ()> {
-    // Basic JSON parser without extra dependencies
-    let name_tag = "\"Name\":";
-    let ram_tag = "\"AdapterRAM\":";
+fn parse_gpu_json(s: &str) -> Option<(String, u64)> {
     let mut name = None;
     let mut ram = None;
 
-    if let Some(idx) = s.find(name_tag) {
-        let rest = &s[idx + name_tag.len()..];
+    if let Some(pos) = s.find("\"Name\":") {
+        let rest = &s[pos + 7..];
         if let Some(start) = rest.find('"') {
             let inner = &rest[start + 1..];
             if let Some(end) = inner.find('"') {
@@ -175,8 +176,8 @@ fn serde_json_from_str<T: serde::de::DeserializeOwned>(s: &str) -> Result<T, ()>
         }
     }
 
-    if let Some(idx) = s.find(ram_tag) {
-        let rest = &s[idx + ram_tag.len()..];
+    if let Some(pos) = s.find("\"RAM\":") {
+        let rest = &s[pos + 6..];
         let num_str: String = rest.trim_start()
             .chars()
             .take_while(|c| c.is_ascii_digit())
@@ -186,16 +187,9 @@ fn serde_json_from_str<T: serde::de::DeserializeOwned>(s: &str) -> Result<T, ()>
         }
     }
 
-    // Return dummy deserialization if we got something
-    if name.is_some() || ram.is_some() {
-        let fake = GpuQuery {
-            Name: name,
-            AdapterRAM: ram,
-        };
-        // unsafe transmute trick or direct struct construction
-        let boxed = Box::new(fake);
-        let ptr = Box::into_raw(boxed);
-        return Ok(unsafe { std::ptr::read(ptr as *const T) });
+    match (name, ram) {
+        (Some(n), Some(r)) => Some((n, r)),
+        (Some(n), None) => Some((n, 0)),
+        _ => None,
     }
-    Err(())
 }
