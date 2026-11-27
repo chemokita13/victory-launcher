@@ -1,6 +1,6 @@
 [package]
 name = "victory-launcher"
-version = "0.1.0"
+version = "1.0.1"
 edition = "2024"
 description = "Modern graphical launcher and configuration manager for the VIctory compatibility layer"
 license = "GPL-3.0-or-later"

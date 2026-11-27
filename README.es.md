@@ -9,7 +9,7 @@
 
 <br/>
 
-[![Latest Release](https://img.shields.io/badge/Release-v0.1.0--preview-7c3aed?style=for-the-badge&logo=github)](https://github.com/chemokita13/victory-launcher/releases)
+[![Latest Release](https://img.shields.io/badge/Release-v1.0.1-7c3aed?style=for-the-badge&logo=github)](https://github.com/chemokita13/victory-launcher/releases)
 [![Platform](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
 [![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ec4899?style=for-the-badge&logo=directx)](https://developer.microsoft.com)
 [![Zero Terminal](https://img.shields.io/badge/Uso-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](https://github.com/chemokita13/victory-launcher/releases)
