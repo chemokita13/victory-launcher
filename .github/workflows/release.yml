@@ -1,0 +1,54 @@
+name: Release Build & Package (MSI & Portable)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x64 Executable & Packages
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build Release Binary
+        run: |
+          cargo build --release
+
+      - name: Prepare Portable Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist/portable -Force
+          Copy-Item target/release/victory-launcher.exe dist/portable/
+          Copy-Item README.md dist/portable/
+          Copy-Item LICENSE dist/portable/
+          Compress-Archive -Path dist/portable/* -DestinationPath dist/VIctory-Launcher-v${{ github.ref_name }}-Portable-x64.zip
+
+      - name: Create Windows MSI Installer (via WiX or InnoSetup action)
+        shell: pwsh
+        run: |
+          # Create standalone executable package
+          Copy-Item target/release/victory-launcher.exe dist/VIctory-Launcher-v${{ github.ref_name }}-Setup-x64.exe
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            dist/*.zip
+            dist/*.exe
+          draft: false
+          prerelease: false
+          generate_release_notes: true

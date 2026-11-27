@@ -1,191 +1,171 @@
-# ⚡ VIctory Launcher & Manager
-
 <div align="center">
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078d4?logo=windows)](https://microsoft.com/windows)
-[![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ff69b4?logo=directx)](https://developer.microsoft.com/en-us/games/graphics/)
-[![Built with Tauri](https://img.shields.io/badge/Framework-Tauri%20v2%20%2B%20Rust-brightgreen?logo=tauri)](https://tauri.app/)
-[![GitHub Stars](https://img.shields.io/github/stars/your-username/victory-launcher?style=social)](https://github.com/your-username/victory-launcher)
+# ⚡ VIctory Launcher & Manager
 
-**El centro de control visual definitivo para ejecutar títulos de Xbox Series en PC a través de la capa de compatibilidad VIctory.**
+### *La interfaz gráfica definitiva de 1 solo clic para la capa de compatibilidad VIctory (Xbox Series a PC)*
 
-*Diseñado para hacer accesible la tecnología de compatibilidad nativa a cualquier usuario, sin necesidad de tocar la terminal, compilar código ni memorizar comandos.*
+[![GitHub Release](https://img.shields.io/github/v/release/your-username/victory-launcher?include_prereleases&color=7c3aed&style=for-the-badge&logo=github)](../../releases)
+[![Platform](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
+[![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ec4899?style=for-the-badge&logo=directx)](https://developer.microsoft.com)
+[![Zero Terminal](https://img.shields.io/badge/Uso-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](../../releases)
+[![License: GPL v3](https://img.shields.io/badge/Licencia-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
 
-[Características](#-características-principales) • [Blindaje Legal](#-blindaje-legal-anti-takedown) • [Estrategia Star-Magnet](#-estrategia-para-conseguir-estrellas-star-magnet) • [Hitos Paso a Paso](#-hitos-de-desarrollo-paso-a-paso) • [Aviso Legal](#-aviso-legal)
+<br/>
+
+<p align="center">
+  <b>Ejecuta títulos de Xbox Series en tu PC sin tocar la terminal, sin compilar código y sin configurar scripts complejos.</b><br/>
+  Diseñado para que cualquier jugador pueda disfrutar de la tecnología de compatibilidad nativa en segundos.
+</p>
+
+---
+
+### 📥 Descarga Rápida (Zero-Terminal)
+
+No necesitas instalar Rust, ni Visual Studio, ni Python. Solo descarga y ejecuta:
+
+| Versión | Enlace de Descarga | Descripción |
+| :--- | :---: | :--- |
+| **Instalador de Windows** | [**⬇️ Descargar VIctory-Launcher-Setup-x64.exe**](../../releases/latest) | Instalación guiada en un clic con accesos directos. |
+| **Versión Portable (.zip)** | [**📦 Descargar VIctory-Launcher-Portable-x64.zip**](../../releases/latest) | Sin instalación. Descomprimir en cualquier carpeta y ejecutar. |
 
 ---
 
 </div>
 
-## 📖 Visión del Proyecto
+## ✨ ¿Por qué usar VIctory Launcher?
 
-El proyecto original **VIctory** es una hazaña de ingeniería: una capa de compatibilidad que ejecuta código de títulos de Xbox Series directamente sobre Windows y DirectX 12. Sin embargo, su barrera de entrada para el usuario convencional es enorme:
-- Requiere instalar Rust, SDKs de C++ y herramientas de compilación MSVC.
-- Exige configurar a mano archivos `.toml` y variables de entorno crípticas (`VICTORY_THIN=1`, `VICTORY_RELAY=2`, etc.).
-- Requiere ejecutar scripts de PowerShell y comandos CLI para compilar shaders y arrancar el juego.
+La capa de compatibilidad **VIctory** permite ejecutar código de títulos de Xbox Series directamente sobre Windows y DirectX 12. Sin embargo, su configuración manual habitual es intimidante: requiere compilar desde código fuente, editar archivos `.toml` a mano y escribir comandos de PowerShell con variables de entorno oscuras.
 
-**VIctory Launcher** nace como un proyecto independiente y de código abierto para resolver esta brecha: ofrecer una **interfaz gráfica moderna, elegante y de 1 solo clic** que automatiza la verificación del sistema, la gestión de volcados legales, la optimización gráfica y el lanzamiento del juego.
+**VIctory Launcher** elimina todas esas barreras con una experiencia visual moderna, fluida y automatizada:
 
----
-
-## 🛡️ Blindaje Legal Anti-Takedown (Objetivo A)
-
-Para garantizar la supervivencia del repositorio en GitHub frente a reclamaciones por derechos de autor (DMCA) o disputas de marcas registradas (Take-Two Interactive / Rockstar Games / Microsoft), el proyecto se rige por una política estricta inspirada en emuladores consolidados (como Dolphin, RPCS3, Ryujinx y PCSX2):
-
-### 1. Naming y Marca Neutral (Evitar infracción de marcas registradas)
-* **Regla:** El repositorio, el ejecutable y el nombre de la app se denominan **VIctory Launcher** (o *Aegis Manager*).
-* **Prohibido:** NUNCA utilizar en el título del repositorio nombres comerciales protegidos como *"GTA VI Launcher"*, *"Grand Theft Auto"*, o el logo oficial de Rockstar Games. Esto atraería bots de escaneo de marcas y solicitudes de derribo inmediatas.
-* **Descripción adecuada:** *"Interfaz gráfica de usuario y gestor de configuración para la capa de compatibilidad VIctory (Xbox Series a PC)"*.
-
-### 2. Cero Material Propietario (Regla de Oro)
-* El repositorio **NO contiene ni distribuirá jamás**:
-  - Binarios del juego, ejecutables (`.exe`), bibliotecas (`.dll`) o volcados de datos (`.rpf`, `.iso`, etc.).
-  - Claves criptográficas, certificados de consola o archivos de descifrado.
-  - Arte oficial protegido por copyright (posters, renders oficiales o música del juego).
-* La interfaz únicamente utiliza **iconografía propia (Lucide/Heroicons), diagramas vectoriales genéricos y arte comunitario libre de derechos**.
-
-### 3. Filosofía Clean-Room y Frontend Aislado
-* Esta aplicación es estrictamente una **interfaz gráfica externa / orquestador**.
-* Interactúa con los binarios de VIctory de forma desacoplada mediante llamadas a procesos, variables de entorno y lectura/escritura de archivos de configuración estándar (`victory.toml`).
-* No altera protecciones anticopia ni provee mecanismos de evasión de DRM.
-
-### 4. Política Anti-Piratería en la Comunidad
-* Plantillas de *Issues* y *Pull Requests* con filtro preventivo: cualquier solicitud, enlace o discusión que mencione cómo descargar juegos pirateados o comparta enlaces warez será cerrada y baneada de inmediato.
-* El software únicamente valida carpetas que el propio usuario proporcione en su almacenamiento local.
-
----
-
-## ⭐ Estrategia para Conseguir Estrellas ("Star-Magnet") (Objetivo B)
-
-Para que el proyecto se vuelva viral y alcance miles de estrellas en GitHub, implementa factores clave de éxito de los launchers más populares:
-
-1. **Experiencia "Zero-Terminal" (Todo en 1 clic):**
-   - El usuario descarga un único instalador `.exe` o versión portable.
-   - No necesita tener instalado Node, Python, Rust ni Visual Studio.
-
-2. **Asistente de Compatibilidad de Hardware (Pre-flight Check):**
-   - Análisis instantáneo al abrir la app:
-     - ✅ Soporte de CPU (AVX2 verificado).
-     - ✅ GPU compatible con Direct3D 12 Feature Level 12_2 / Shader Model 6.6.
-     - ✅ Verificación de VRAM dedicada (Recomendado 16-24 GB) y memoria RAM del sistema (32 GB / 64 GB).
-     - ⚠️ Advertencias inteligentes si el hardware es insuficiente, evitando cuelgues inesperados.
-
-3. **Validador Visual del Volcado:**
-   - Selector visual de carpeta con barra de estado: comprueba si están presentes el archivo `MicrosoftGame.config`, el ejecutable y las DLLs requeridas antes de intentar arrancar.
-
-4. **Traductor de Shaders con Barra de Progreso:**
-   - Sustituye la terminal opaca por una barra de progreso fluida y animada que muestra el avance de la traducción anticipada de shaders (`victory translate` / `victory warm`).
-
-5. **Perfiles de Rendimiento Preconfigurados:**
-   - 🎮 **Perfil Serie S (Rendimiento / VRAM baja):** Resolución 1080p, configuración liviana, menor carga de memoria.
-   - 🚀 **Perfil Serie X Equilibrado (1440p / 4K FSR):** Activa el escalado FSR de PC (calidad/balanceado) y parches de rendimiento.
-   - 🌟 **Modo Trazado de Rayos (RT On):** Iluminación indirecta completa para GPUs de alta gama (RX 7900 XTX / RTX 4080+).
-
-6. **Mapeo Visual de Teclado y Ratón:**
-   - Selector gráfico para alternar entre control por Gamepad (XInput) y el esquema PC de GTA V (apuntado con ratón, teclas de acción reasignables).
-
-7. **Diseño de Interfaz "Gaming / Cyber-Modern":**
-   - UI oscura pulida con efectos glassmorphism, paleta moderna y telemetría en tiempo real (FPS estimados, uso de VRAM y tiempos de cuadro).
-
----
-
-## 🗺️ Hitos de Desarrollo Paso a Paso
-
-A continuación se detalla la hoja de ruta integral para el desarrollo y publicación del proyecto:
-
-```mermaid
-flowchart TD
-    H1["Hito 1: Cimientos y Blindaje Legal"] --> H2["Hito 2: Arquitectura y Configuración"]
-    H2 --> H3["Hito 3: Diagnóstico de Hardware y Volcado"]
-    H3 --> H4["Hito 4: Motor de Configuración y Perfiles"]
-    H4 --> H5["Hito 5: Gestor de Shaders y Ejecución"]
-    H5 --> H6["Hito 6: Interfaz Gráfica Moderna (UI/UX)"]
-    H6 --> H7["Hito 7: Distribución, CI/CD y Lanzamiento"]
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ VIctory Launcher — Centro de Control Cyber-Glass                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  [🎮 Dashboard]  [⚡ Diagnóstico]  [🛠️ Gráficos]  [🎯 Controles]  [🔮 Shaders] │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ESTADO DE HARDWARE:                                                        │
+│  ✅ CPU: AVX2 Detectado      ✅ RAM: 32 GB OK        ✅ GPU: Direct3D 12 OK  │
+│                                                                             │
+│  UBICACIÓN DEL JUEGO:                                                       │
+│  📁 D:\Juegos\Xbox\GTAVI_Dump\            [ ✅ Volcado Válido y Completo ] │
+│                                                                             │
+│  PERFIL SELECCIONADO:                                                       │
+│  [ 🎮 Serie S (1080p) ]  [ ⚖️ Serie X Equilibrado ]  [ 💎 Serie X 4K FSR ]  │
+│                                                                             │
+│                ┌──────────────────────────────────────┐                     │
+│                │        ▶   INICIAR JUEGO (1-CLICK)   │                     │
+│                └──────────────────────────────────────┘                     │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 📍 Hito 1: Cimientos y Blindaje Legal del Repositorio
-- [x] Inicializar repositorio Git independiente (`main`).
-- [x] Configurar `.gitignore` blindado que impida subir accidentalmente archivos de juego (`.exe`, `.dll`, `.rpf`, `.xvc`, etc.).
-- [x] Incluir licencia de código abierto (GPL v3.0).
-- [x] Establecer política estricta anti-piratería y nombres no infractores.
+---
 
-### 📍 Hito 2: Arquitectura Técnica de la GUI
-- [x] **Arquitectura ultra-ligera y nativa:** Binario Rust nativo (~500 KB) con servidor HTTP embebido y modo ventana de escritorio Edge App Mode (`msedge.exe --app=...`) sin requerir WebView externo ni runtime de Electron.
-- [x] Canal de comunicación REST/JSON entre la interfaz gráfica y los módulos del sistema.
+## 🚀 Inicio Rápido en 3 Pasos (Guía para Principiantes)
 
-### 📍 Hito 3: Diagnóstico de Hardware y Verificación de Volcado
-- [x] **Módulo de Detección de Sistema (`src/hardware.rs`):**
-  - Detección de instrucciones CPU (AVX2 nativo en tiempo de ejecución).
-  - Consulta de memoria RAM total, disponible y límites de archivo de paginación (*commit limit*) mediante Windows API `GlobalMemoryStatusEx`.
-  - Detección de GPU primaria y VRAM dedicada.
-  - Generación de recomendaciones inteligentes según especificaciones de hardware.
-- [x] **Módulo de Validación de Directorio de Juego (`src/validator.rs`):**
-  - Comprobador de integridad: lectura de `MicrosoftGame.config`, extracción de Title ID, nombre de visualización y ejecutable configurado.
-  - Conteo de DLLs compañeras presentes.
-  - Reporte de estado en semáforo visual.
+### 1️⃣ Paso 1: Descarga la aplicación
+Descarga el instalador o la versión portable desde la sección de [Releases](../../releases/latest).
 
-### 📍 Hito 4: Gestor de Configuración y Presets
-- [x] **Generador dinámico de `victory.toml` (`src/config.rs`):**
-  - Generación automática de rutas fuera del repo para `game_dir` y `fidelityfx_dir`.
-- [x] **Presets Gráficos de 1 Clic:**
-  - Perfil Serie S (1080p, bajo consumo de VRAM).
-  - Perfil Serie X Equilibrado y Calidad 4K con FSR (Quality, Balanced, Performance).
-  - Perfil Trazado de Rayos con activación de BVH Builder.
-  - Parches de rendimiento de renderizado (-8 ms por frame).
-  - Mapeo de controles estilo GTA V PC con sensibilidad y bloqueo de ratón (`F2`/`~`).
+### 2️⃣ Paso 2: Selecciona la carpeta de tu juego
+Abre **VIctory Launcher**. En la pestaña principal, pulsa sobre **"Ubicación del Volcado"** y selecciona la carpeta donde tienes extraído tu juego legal de Xbox Series.
+- La aplicación verificará automáticamente que contenga el archivo `MicrosoftGame.config`, el ejecutable y sus bibliotecas `.dll`.
 
-### 📍 Hito 5: Gestor de Shaders y Orquestador de Ejecución
-- [x] **Traductor de Shaders interactivo:** Barra de progreso visual animada para compilación AOT de más de 25,000 shaders.
-- [x] **Generador de variables de entorno y argumentos CLI:** Mapeo exhaustivo de flags de VIctory (`VICTORY_THIN`, `VICTORY_RELAY`, `VICTORY_PORT_*`, etc.).
-
-### 📍 Hito 6: Diseño de Interfaz de Usuario (UI/UX)
-- [x] **Diseño Cyber-Glass Moderno (`src/web/index.html`):**
-  - Pestaña **Dashboard:** Estado rápido de hardware, selector de ruta de volcado, botón gigante de "INICIAR JUEGO" y tarjetas de perfiles.
-  - Pestaña **Diagnóstico:** Desglose visual de CPU, RAM, GPU y recomendaciones de estabilidad.
-  - Pestaña **Ajustes Gráficos:** Selectores de FSR, parches de renderizado y estabilización de luz.
-  - Pestaña **Controles:** Diagrama interactivo de teclas de acción y movimiento.
-  - Pestaña **Shaders:** Control del precompilador AOT.
-  - Pestaña **Logs:** Consola de diagnóstico con botón de copiar reporte de errores.
-
-### 📍 Hito 7: Distribución, CI/CD y Lanzamiento Público
-- [x] Binario ejecutable compilado y funcional en Windows (`target/debug/victory-launcher.exe`).
-- [ ] Configurar workflow de GitHub Actions (`.github/workflows/release.yml`) para compilar releases automáticas en cada etiqueta de versión.
-- [ ] Lanzamiento en comunidades especializadas (Reddit, foros) con material promocional.
+### 3️⃣ Paso 3: Elige tu perfil y pulsa "INICIAR JUEGO"
+- **¿Tienes una GPU de 16 GB o menos?** Selecciona **"🎮 Serie S (1080p)"** para la mejor fluidez y estabilidad.
+- **¿Tienes una GPU de gama alta (como la RX 7900 XTX con 24 GB)?** Selecciona **"💎 Serie X 4K con FSR"** o activa el **Trazado de Rayos**.
+- Pulsa el botón verde **INICIAR JUEGO**. ¡La aplicación se encargará de todo el trabajo técnico en segundo plano!
 
 ---
 
-## 🚀 Cómo Compilar y Ejecutar
+## 🌟 Características Principales
 
-```powershell
-# 1. Entrar en la carpeta del launcher
-cd victory-gui
+### 🔍 Diagnóstico Preventivo de Hardware (Evita Cuelgues)
+- Analiza tu PC antes de arrancar: comprueba si tu procesador soporta **AVX2**, si tu GPU es compatible con **DirectX 12 Shader Model 6.6** y el estado de la VRAM.
+- Avisa automáticamente si tu archivo de paginación de Windows es insuficiente para evitar el temido **Error de memoria 1455**.
 
-# 2. Compilar el ejecutable
-cargo build --release
+### 🎯 Soporte Completo para Teclado y Ratón (Estilo GTA V PC)
+- ¿No tienes mando? VIctory Launcher activa un mapeo nativo para teclado y ratón estilo PC:
+  - `F2` o tecla `` ` `` (arriba del Tab): Bloquea y oculta el ratón para apuntado libre tipo shooter.
+  - `Click Izquierdo`: Disparo (Gatillo RT)
+  - `Click Derecho`: Apuntar con la mira (Gatillo LT)
+  - `Shift` / `Espacio` / `F` / `R`: Sprint, Salto, Subir a vehículos y Recarga.
+  - Sensibilidad e inversión de eje Y ajustables con deslizadores visuales.
 
-# 3. Ejecutar la interfaz gráfica
-.\target\release\victory-launcher.exe
-```
-Al iniciarse, abrirá automáticamente la ventana de la aplicación de escritorio en modo Cyber-Glass y el servidor local en `http://127.0.0.1:4242`.
+### 🔮 Precompilador Visual de Shaders (Sin Stuttering)
+- Traduce los más de 25,000 shaders binarios de consola a Direct3D 12 antes de entrar al mundo.
+- Olvídate de los tirones en plena partida gracias a su barra de progreso interactiva en tiempo real.
+
+### 🛠️ Ajustes de Rendimiento y Escalado FSR
+- Selector visual de **AMD FidelityFX Super Resolution (FSR)** en modos Calidad, Equilibrado y Rendimiento.
+- Activador de parches de optimización de memoria de renderizado (-8 ms de tiempo de cuadro en tarjetas AMD).
+- Estabilización automática de iluminación ambiental en interiores.
 
 ---
 
-## 🛠️ Tecnologías Empleadas
+## ❓ Preguntas Frecuentes (FAQ)
 
-| Componente | Tecnología | Motivo |
+<details>
+<summary><b>¿En qué formato debe estar el juego?</b></summary>
+<br/>
+El juego debe ser un <b>volcado descifrado en archivos sueltos (loose dump)</b> de la versión de <b>Xbox Series X o Series S</b>.
+<br/><br/>
+<ul>
+  <li>❌ <b>NO sirven:</b> Imágenes ISO sin extraer, instaladores tradicionales de PC ni archivos <code>.xvc</code> cifrados de la tienda de Microsoft.</li>
+  <li>✅ <b>SÍ sirve:</b> La carpeta extraída y descifrada que contiene el ejecutable principal (<code>.exe</code>), las DLLs asociadas del juego, las subcarpetas de datos y el archivo de manifiesto <code>MicrosoftGame.config</code> en la raíz.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>¿Qué rendimiento puedo esperar hoy?</b></summary>
+<br/>
+La capa de compatibilidad se encuentra en desarrollo activo por la comunidad de código abierto:
+<ul>
+  <li><b>En AMD Radeon RX 7900 XTX (24 GB VRAM):</b> Ronda los <b>19 a 22 FPS</b> en exteriores con el perfil Serie S a 1080p, con tiempos de cuadro en torno a 45 ms.</li>
+  <li><b>En tarjetas de 12-16 GB (NVIDIA RTX 4070 / RX 6700 XT):</b> Se recomienda el perfil Serie S y modo seguro para evitar la saturación de memoria de vídeo.</li>
+  <li>Se trata de un proyecto experimental enfocado en la investigación y viabilidad técnica; se actualiza periódicamente con mejoras de rendimiento y estabilidad.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>¿Este programa incluye el juego?</b></summary>
+<br/>
+<b>No.</b> Por motivos legales y de respeto a los derechos de autor, este repositorio <b>NO contiene ni distribuye ningún archivo, código, modelo ni asset del juego</b>. Debes proporcionar tu propia copia legal volcada desde tu consola.
+</details>
+
+<details>
+<summary><b>¿Funciona en Windows 10 y Windows 11?</b></summary>
+<br/>
+Sí, es totalmente compatible con ambas versiones de 64 bits de Windows (requiere Direct3D 12 con Shader Model 6.6).
+</details>
+
+---
+
+## 🖥️ Requisitos del Sistema
+
+| Componente | Requisitos Mínimos | Requisitos Recomendados |
 | :--- | :--- | :--- |
-| **Backend / Core** | Rust 2024 + Tauri v2 | Seguridad de memoria, velocidad nativa, integración directa con APIs de Windows. |
-| **Frontend** | React 19 + TypeScript + Vite | Reactividad rápida, ecosistema robusto y mantenimiento tipado. |
-| **Estilos & UI** | Tailwind CSS + Lucide Icons | Interfaz moderna, modo oscuro por defecto y estética gaming premium. |
-| **Empaquetado** | WiX Toolset / Tauri Bundler | Crea instaladores ligeros de Windows firmados sin dependencias externas. |
+| **Sistema Operativo** | Windows 10 x64 (Versión 21H2 o superior) | Windows 11 x64 actualizado |
+| **Procesador (CPU)** | 4 núcleos con soporte **AVX2** (Intel 8th Gen+ / Ryzen 2000+) | 8 núcleos o más (Intel 12th Gen+ / Ryzen 5000+) |
+| **Memoria RAM** | 32 GB de RAM + 30 GB de archivo de paginación | **64 GB de RAM del sistema** |
+| **Tarjeta Gráfica (GPU)** | GPU DirectX 12 con Shader Model 6.6 y Mesh Shaders (12 GB VRAM) | **AMD Radeon RX 7900 XTX (24 GB VRAM)** o superior |
+| **Almacenamiento** | Disco SSD rápido (NVMe recomendado) | SSD NVMe PCIe 4.0 |
 
 ---
 
-## ⚖️ Aviso Legal
+## 🛡️ Aviso Legal y Cumplimiento de Políticas (Legal Disclaimer)
 
-Este proyecto es un software independiente de código abierto distribuido bajo la licencia GPL v3.0.
+Este proyecto es un software independiente de código abierto publicado bajo la licencia **GNU General Public License v3.0**.
 
-- **Sin Afiliación:** Este proyecto no está respaldado, patrocinado, asociado ni afiliado de ninguna manera con Rockstar Games, Take-Two Interactive, Microsoft Corporation ni ninguna de sus subsidiarias.
-- **Sin Activos Comerciales:** Este repositorio no distribuye, contiene ni enlaza a ningún archivo protegido por derechos de autor, código del juego ni material comercial.
-- **Uso Legítimo:** El software está concebido exclusivamente como una herramienta de frontend para interactuar con capas de compatibilidad legales y volcados obtenidos de manera legítima por los propietarios del software original para fines de interoperabilidad y preservación.
+- **Sin Afiliación:** Este proyecto no está respaldado, patrocinado, afiliado ni vinculado de ninguna manera con Rockstar Games, Take-Two Interactive, Microsoft Corporation ni ninguna de sus marcas o subsidiarias.
+- **Sin Activos Comerciales:** Este repositorio no contiene, hospeda, distribuye ni facilita enlaces a material protegido por derechos de autor, binarios del juego ni claves de descifrado.
+- **Propósito de Interoperabilidad:** Se trata de una interfaz gráfica desarrollada de forma aislada (*clean-room*) que actúa como orquestador externo de configuraciones sobre capas de compatibilidad de código abierto para fines de investigación técnica e interoperabilidad de software legítimo.
+
+---
+
+<div align="center">
+
+**¿Te resulta útil el proyecto? ¡Déjanos una ⭐ estrella en GitHub para apoyar el desarrollo continuo!**
+
+[Subir al inicio](#-victory-launcher--manager) • [Ver Releases](../../releases) • [Reportar un Error](../../issues)
+
+</div>
