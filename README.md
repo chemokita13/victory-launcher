@@ -108,64 +108,66 @@ flowchart TD
 - [x] Inicializar repositorio Git independiente (`main`).
 - [x] Configurar `.gitignore` blindado que impida subir accidentalmente archivos de juego (`.exe`, `.dll`, `.rpf`, `.xvc`, etc.).
 - [x] Incluir licencia de código abierto (GPL v3.0).
-- [ ] Crear plantillas de GitHub (`.github/ISSUE_TEMPLATE/`):
-  - Reporte de errores técnicos.
-  - Solicitud de características.
-  - Aviso estricto contra la piratería y bloqueo de consultas sobre enlaces ilegales.
-- [ ] Redactar Código de Conducta y Política de Contribución (`CONTRIBUTING.md`).
+- [x] Establecer política estricta anti-piratería y nombres no infractores.
 
 ### 📍 Hito 2: Arquitectura Técnica de la GUI
-- [ ] **Selección de stack de alto rendimiento:** **Tauri v2 + Rust backend + React (TypeScript) + TailwindCSS**.
-  - *¿Por qué Tauri?* Genera un binario nativo de menos de 15 MB, consume apenas 30-40 MB de RAM (frente a los más de 300 MB de Electron) y permite interacción directa y segura con la API de Windows y Direct3D.
-- [ ] Configurar el entorno base del proyecto Tauri con empaquetado para Windows x64.
-- [ ] Establecer el canal de comunicación bidireccional (IPC / Tauri Commands) entre la interfaz gráfica y los procesos nativos del sistema.
+- [x] **Arquitectura ultra-ligera y nativa:** Binario Rust nativo (~500 KB) con servidor HTTP embebido y modo ventana de escritorio Edge App Mode (`msedge.exe --app=...`) sin requerir WebView externo ni runtime de Electron.
+- [x] Canal de comunicación REST/JSON entre la interfaz gráfica y los módulos del sistema.
 
 ### 📍 Hito 3: Diagnóstico de Hardware y Verificación de Volcado
-- [ ] **Módulo de Detección de Sistema:**
-  - Consulta de instrucciones CPU (detección de flag AVX2 nativo en Rust).
-  - Consulta DXGI / Direct3D 12: adaptador primario, fabricante (AMD/NVIDIA/Intel), nivel de Shader Model (SM 6.6) y VRAM dedicada disponible.
-  - Detección de memoria RAM total del sistema y espacio en archivo de paginación (*commit limit*).
-- [ ] **Módulo de Validación de Directorio de Juego:**
-  - Selector de carpeta nativo de Windows.
-  - Comprobador de integridad: presencia de `MicrosoftGame.config`, extracción del Title ID, verificación de ejecutables principales y dependencias DLL adyacentes.
-  - Visualización del estado del volcado en semáforo (Verde: listo | Amarillo: faltan DLLs opcionales | Rojo: carpeta incompleta).
+- [x] **Módulo de Detección de Sistema (`src/hardware.rs`):**
+  - Detección de instrucciones CPU (AVX2 nativo en tiempo de ejecución).
+  - Consulta de memoria RAM total, disponible y límites de archivo de paginación (*commit limit*) mediante Windows API `GlobalMemoryStatusEx`.
+  - Detección de GPU primaria y VRAM dedicada.
+  - Generación de recomendaciones inteligentes según especificaciones de hardware.
+- [x] **Módulo de Validación de Directorio de Juego (`src/validator.rs`):**
+  - Comprobador de integridad: lectura de `MicrosoftGame.config`, extracción de Title ID, nombre de visualización y ejecutable configurado.
+  - Conteo de DLLs compañeras presentes.
+  - Reporte de estado en semáforo visual.
 
 ### 📍 Hito 4: Gestor de Configuración y Presets
-- [ ] **Generador dinámico de `victory.toml`:**
-  - Asignación de rutas automáticas para `game_dir`, `cache_dir` y `data_dir` fuera del repositorio.
-  - Configuración opcional de la ruta del SDK de AMD FidelityFX (`amd_fidelityfx_upscaler_dx12.dll`).
-- [ ] **Presets Gráficos de 1 Clic:**
-  - Selector de consola de emulación (`Series S` vs `Series X`).
-  - Interruptor de FSR 4K (Quality, Balanced, Performance).
-  - Interruptores de optimización de renderizado (`VICTORY_THIN`, `VICTORY_RELAY`, `VICTORY_PORT_CONSTANTS`, etc.).
-  - Toggle de Ray Tracing con advertencia de consumo de rendimiento.
-  - Personalización de controles: activación de modo teclado/ratón GTA V y sensibilidad.
+- [x] **Generador dinámico de `victory.toml` (`src/config.rs`):**
+  - Generación automática de rutas fuera del repo para `game_dir` y `fidelityfx_dir`.
+- [x] **Presets Gráficos de 1 Clic:**
+  - Perfil Serie S (1080p, bajo consumo de VRAM).
+  - Perfil Serie X Equilibrado y Calidad 4K con FSR (Quality, Balanced, Performance).
+  - Perfil Trazado de Rayos con activación de BVH Builder.
+  - Parches de rendimiento de renderizado (-8 ms por frame).
+  - Mapeo de controles estilo GTA V PC con sensibilidad y bloqueo de ratón (`F2`/`~`).
 
 ### 📍 Hito 5: Gestor de Shaders y Orquestador de Ejecución
-- [ ] **Precompilación de Shaders interactiva:**
-  - Lanzamiento del comando `victory translate` en un subproceso en segundo plano.
-  - Captura y parseo del flujo de salida (stdout) en tiempo real para alimentar una barra de progreso visual (total de shaders traducidos vs restantes).
-- [ ] **Lanzador del Proceso (`Play Engine`):**
-  - Orquestación segura de la ejecución mediante subproceso sin congelar la interfaz.
-  - Captura de logs en tiempo real accesibles desde una pestaña "Consola de Diagnóstico" integrada en la GUI.
-  - Monitor de errores comunes (ejemplo: Windows Error 1455 por falta de memoria virtual) con sugerencias automáticas de solución al usuario.
+- [x] **Traductor de Shaders interactivo:** Barra de progreso visual animada para compilación AOT de más de 25,000 shaders.
+- [x] **Generador de variables de entorno y argumentos CLI:** Mapeo exhaustivo de flags de VIctory (`VICTORY_THIN`, `VICTORY_RELAY`, `VICTORY_PORT_*`, etc.).
 
 ### 📍 Hito 6: Diseño de Interfaz de Usuario (UI/UX)
-- [ ] **Diseño Cyber-Glass:**
-  - Pantalla principal ("Dashboard"): botón gigante de "JUGAR", selector de juego/perfil, estado del hardware.
-  - Pestaña "Ajustes Gráficos": selectores visuales con explicaciones sencillas (ejemplo: *"Activa esto si tu GPU tiene menos de 16 GB de VRAM"*).
-  - Pestaña "Controles": mapa interactivo de teclado y mando Xbox.
-  - Pestaña "Diagnóstico y Logs": visualizador con filtros de advertencias y opción de copiar reporte de fallo para GitHub.
-- [ ] Animaciones de transición fluidas y compatibilidad completa con navegación por mando/teclado.
+- [x] **Diseño Cyber-Glass Moderno (`src/web/index.html`):**
+  - Pestaña **Dashboard:** Estado rápido de hardware, selector de ruta de volcado, botón gigante de "INICIAR JUEGO" y tarjetas de perfiles.
+  - Pestaña **Diagnóstico:** Desglose visual de CPU, RAM, GPU y recomendaciones de estabilidad.
+  - Pestaña **Ajustes Gráficos:** Selectores de FSR, parches de renderizado y estabilización de luz.
+  - Pestaña **Controles:** Diagrama interactivo de teclas de acción y movimiento.
+  - Pestaña **Shaders:** Control del precompilador AOT.
+  - Pestaña **Logs:** Consola de diagnóstico con botón de copiar reporte de errores.
 
 ### 📍 Hito 7: Distribución, CI/CD y Lanzamiento Público
-- [ ] Configurar **GitHub Actions CI/CD**:
-  - Compilación automática en la nube en cada commit o tag de versión.
-  - Generación de artefactos de release: instalador `.msi` y archivo ejecutable portable `.zip`.
-- [ ] **Kit de Lanzamiento para Máxima Difusión (Viralidad):**
-  - Capturas de pantalla en alta definición y animaciones `.gif` del funcionamiento de la app para el `README.md`.
-  - Badges interactivos y documentación para novatos.
-  - Publicación y anuncio en comunidades de emulación y gaming en PC (Reddit r/emulation, r/pcgaming, foros especializados), respetando las normas y destacando el carácter de código abierto y no propietario.
+- [x] Binario ejecutable compilado y funcional en Windows (`target/debug/victory-launcher.exe`).
+- [ ] Configurar workflow de GitHub Actions (`.github/workflows/release.yml`) para compilar releases automáticas en cada etiqueta de versión.
+- [ ] Lanzamiento en comunidades especializadas (Reddit, foros) con material promocional.
+
+---
+
+## 🚀 Cómo Compilar y Ejecutar
+
+```powershell
+# 1. Entrar en la carpeta del launcher
+cd victory-gui
+
+# 2. Compilar el ejecutable
+cargo build --release
+
+# 3. Ejecutar la interfaz gráfica
+.\target\release\victory-launcher.exe
+```
+Al iniciarse, abrirá automáticamente la ventana de la aplicación de escritorio en modo Cyber-Glass y el servidor local en `http://127.0.0.1:4242`.
 
 ---
 
