@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,6 +103,34 @@
       box-shadow: 0 0 12px var(--accent-glow);
     }
 
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 2px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 14px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      color: #fff;
+      background: var(--accent);
+    }
+
     /* Main Container */
     main {
       flex: 1;
@@ -191,20 +219,8 @@
     .play-btn:active { transform: translateY(0); }
 
     /* Form Inputs */
-    .input-group {
-      margin-bottom: 18px;
-    }
-    .input-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .input-row {
-      display: flex;
-      gap: 10px;
-    }
+    .input-group { margin-bottom: 18px; }
+    .input-row { display: flex; gap: 10px; }
     input[type="text"], select {
       flex: 1;
       background: rgba(0, 0, 0, 0.35);
@@ -230,9 +246,7 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    .action-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
+    .action-btn:hover { background: rgba(255, 255, 255, 0.15); }
 
     /* Profile Cards */
     .profile-card {
@@ -252,16 +266,8 @@
       background: rgba(6, 182, 212, 0.12);
       box-shadow: 0 0 16px var(--accent-glow);
     }
-    .profile-name {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-    .profile-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
+    .profile-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    .profile-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
 
     /* Status Pill Badges */
     .badge {
@@ -373,17 +379,23 @@
       <div class="logo-icon">VI</div>
       <div>
         <div class="brand-title">VIctory Launcher</div>
-        <div class="brand-sub">Compatibility Manager</div>
+        <div class="brand-sub" data-i18n="brand_sub">Compatibility Manager</div>
       </div>
     </div>
-    <nav>
-      <button class="nav-btn active" onclick="switchTab('dashboard')">🎮 Dashboard</button>
-      <button class="nav-btn" onclick="switchTab('hardware')">⚡ Diagnóstico</button>
-      <button class="nav-btn" onclick="switchTab('graphics')">🛠️ Gráficos</button>
-      <button class="nav-btn" onclick="switchTab('controls')">🎯 Controles</button>
-      <button class="nav-btn" onclick="switchTab('shaders')">🔮 Shaders</button>
-      <button class="nav-btn" onclick="switchTab('logs')">📋 Logs</button>
-    </nav>
+    <div style="display: flex; align-items: center;">
+      <nav>
+        <button class="nav-btn active" onclick="switchTab('dashboard')" data-i18n="nav_dashboard">🎮 Dashboard</button>
+        <button class="nav-btn" onclick="switchTab('hardware')" data-i18n="nav_hardware">⚡ Hardware</button>
+        <button class="nav-btn" onclick="switchTab('graphics')" data-i18n="nav_graphics">🛠️ Graphics</button>
+        <button class="nav-btn" onclick="switchTab('controls')" data-i18n="nav_controls">🎯 Controls</button>
+        <button class="nav-btn" onclick="switchTab('shaders')" data-i18n="nav_shaders">🔮 Shaders</button>
+        <button class="nav-btn" onclick="switchTab('logs')" data-i18n="nav_logs">📋 Logs</button>
+      </nav>
+      <div class="lang-switcher">
+        <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button id="lang-es" class="lang-btn" onclick="setLanguage('es')">ES</button>
+      </div>
+    </div>
   </header>
 
   <!-- Main Views Container -->
@@ -394,52 +406,52 @@
       <div class="hero-banner">
         <div class="hero-info">
           <h1>Grand Theft Auto VI</h1>
-          <p>Ejecutando en Windows nativo mediante la capa de compatibilidad desacoplada de Xbox Series X|S.</p>
+          <p data-i18n="hero_desc">Running natively on Windows via decoupled Xbox Series X|S compatibility architecture.</p>
           <div style="margin-top: 14px; display: flex; gap: 10px;">
-            <span id="badge-hw-status" class="badge badge-ok">✅ Hardware AVX2 Listo</span>
-            <span id="badge-dump-status" class="badge badge-warn">⏳ Verificando Volcado...</span>
+            <span id="badge-hw-status" class="badge badge-ok" data-i18n="badge_hw_ready">✅ Hardware AVX2 Ready</span>
+            <span id="badge-dump-status" class="badge badge-warn" data-i18n="badge_dump_checking">⏳ Verifying Dump...</span>
           </div>
         </div>
         <div>
           <button id="btn-play" class="play-btn" onclick="launchGame()">
-            <span>▶</span> INICIAR JUEGO
+            <span>▶</span> <span data-i18n="btn_play">LAUNCH GAME</span>
           </button>
         </div>
       </div>
 
       <!-- Quick Game Path -->
       <div class="card">
-        <div class="card-title">📁 Ubicación del Volcado de Juego (Descifrado)</div>
+        <div class="card-title" data-i18n="dump_title">📁 Decrypted Game Dump Location</div>
         <div class="input-group">
           <div class="input-row">
-            <input type="text" id="input-game-dir" placeholder="D:\Juegos\Xbox\GTAVI_Dump" onchange="validateDirectory(this.value)">
-            <button class="action-btn" onclick="validateDirectory(document.getElementById('input-game-dir').value)">Verificar</button>
+            <input type="text" id="input-game-dir" placeholder="D:\Games\Xbox\GTAVI_Dump" onchange="validateDirectory(this.value)">
+            <button class="action-btn" onclick="validateDirectory(document.getElementById('input-game-dir').value)" data-i18n="btn_verify">Verify</button>
           </div>
         </div>
-        <div id="dump-details" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
-          Introduce la carpeta que contiene el archivo <code>MicrosoftGame.config</code> y el ejecutable <code>.exe</code>.
+        <div id="dump-details" style="font-size: 13px; color: var(--text-muted); line-height: 1.5;" data-i18n="dump_hint">
+          Enter the folder containing the <code>MicrosoftGame.config</code> manifest and the main game <code>.exe</code>.
         </div>
       </div>
 
       <!-- Presets Selector -->
       <div class="card">
-        <div class="card-title">⚡ Perfiles de Rendimiento Preconfigurados</div>
+        <div class="card-title" data-i18n="presets_title">⚡ 1-Click Performance Presets</div>
         <div class="grid-4">
           <div class="profile-card selected" onclick="selectProfile('SeriesS', this)">
-            <div class="profile-name">🎮 Serie S (1080p)</div>
-            <div class="profile-desc">Recomendado para GPUs con 16 GB o menos de VRAM. Mayor estabilidad y fluidez.</div>
+            <div class="profile-name" data-i18n="profile_s_title">🎮 Series S (1080p)</div>
+            <div class="profile-desc" data-i18n="profile_s_desc">Recommended for GPUs with 16 GB or less VRAM. Maximum stability and smooth frame pacing.</div>
           </div>
           <div class="profile-card" onclick="selectProfile('SeriesXBalanced', this)">
-            <div class="profile-name">⚖️ Serie X Equilibrado</div>
-            <div class="profile-desc">1440p con FSR 4K. Máximo aprovechamiento de parches de renderizado (-4.7ms por frame).</div>
+            <div class="profile-name" data-i18n="profile_xb_title">⚖️ Series X Balanced</div>
+            <div class="profile-desc" data-i18n="profile_xb_desc">1440p internal with 4K FSR. Renderer patches enabled (-4.7ms frame time saving).</div>
           </div>
           <div class="profile-card" onclick="selectProfile('SeriesXQuality', this)">
-            <div class="profile-name">💎 Serie X Calidad 4K</div>
-            <div class="profile-desc">Entrada 2560x1440 con escalado a 3840x2160 mediante AMD FidelityFX FSR.</div>
+            <div class="profile-name" data-i18n="profile_xq_title">💎 Series X Quality 4K</div>
+            <div class="profile-desc" data-i18n="profile_xq_desc">2560x1440 input scaled to 3840x2160 output via AMD FidelityFX FSR.</div>
           </div>
           <div class="profile-card" onclick="selectProfile('RayTracingUltra', this)">
-            <div class="profile-name">🌟 Trazado de Rayos</div>
-            <div class="profile-desc">Activa el motor BVH y luz indirecta por RT. Requiere GPU de gama muy alta (RX 7900 XTX / RTX 4080+).</div>
+            <div class="profile-name" data-i18n="profile_rt_title">🌟 Ray Tracing Ultra</div>
+            <div class="profile-desc" data-i18n="profile_rt_desc">Enables BVH builder and indirect RT lighting. Requires high-end GPU (RX 7900 XTX / RTX 4080+).</div>
           </div>
         </div>
       </div>
@@ -448,34 +460,34 @@
     <!-- Tab 2: Hardware Diagnostic -->
     <section id="tab-hardware" class="tab-content">
       <div class="card">
-        <div class="card-title">⚡ Informe de Diagnóstico de Hardware del Sistema</div>
+        <div class="card-title" data-i18n="hw_title">⚡ System Hardware Diagnostic Report</div>
         <div class="grid-4" style="margin-bottom: 24px;">
           <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 10px;">
-            <div style="font-size: 12px; color: var(--text-muted);">Procesador</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="hw_cpu_lbl">Processor (CPU)</div>
             <div id="hw-cpu" style="font-size: 16px; font-weight: 700; margin: 4px 0;">Intel Core / AMD</div>
-            <div id="hw-avx2" class="badge badge-ok">AVX2 Detectado</div>
+            <div id="hw-avx2" class="badge badge-ok" data-i18n="hw_avx2_ok">AVX2 Detected</div>
           </div>
           <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 10px;">
-            <div style="font-size: 12px; color: var(--text-muted);">Memoria RAM</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="hw_ram_lbl">System RAM</div>
             <div id="hw-ram" style="font-size: 16px; font-weight: 700; margin: 4px 0;">32.0 GB</div>
-            <div id="hw-ram-badge" class="badge badge-ok">Suficiente</div>
+            <div id="hw-ram-badge" class="badge badge-ok" data-i18n="hw_ram_ok">Sufficient</div>
           </div>
           <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 10px;">
-            <div style="font-size: 12px; color: var(--text-muted);">GPU Primaria</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="hw_gpu_lbl">Primary GPU</div>
             <div id="hw-gpu" style="font-size: 16px; font-weight: 700; margin: 4px 0;">DirectX 12 GPU</div>
-            <div id="hw-vram" class="badge badge-ok">VRAM OK</div>
+            <div id="hw-vram" class="badge badge-ok" data-i18n="hw_vram_ok">VRAM Ready</div>
           </div>
           <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 10px;">
-            <div style="font-size: 12px; color: var(--text-muted);">Límite Commit (Swap)</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="hw_commit_lbl">Commit Limit (Swap)</div>
             <div id="hw-commit" style="font-size: 16px; font-weight: 700; margin: 4px 0;">48.0 GB</div>
-            <div class="badge badge-ok">Sin riesgo 1455</div>
+            <div class="badge badge-ok" data-i18n="hw_commit_ok">Safe (No 1455 Risk)</div>
           </div>
         </div>
 
         <div style="background: rgba(6, 182, 212, 0.08); border-left: 4px solid var(--accent); padding: 16px; border-radius: 8px;">
-          <div style="font-weight: 700; margin-bottom: 6px;">💡 Recomendaciones automáticas del asistente:</div>
+          <div style="font-weight: 700; margin-bottom: 6px;" data-i18n="hw_rec_title">💡 Smart System Recommendations:</div>
           <ul id="hw-recommendations" style="padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-            <li>Cargando sugerencias de optimización...</li>
+            <li>Loading recommendations...</li>
           </ul>
         </div>
       </div>
@@ -484,42 +496,42 @@
     <!-- Tab 3: Graphics Settings -->
     <section id="tab-graphics" class="tab-content">
       <div class="card">
-        <div class="card-title">🛠️ Ajustes Gráficos y Optimizaciones de Memoria</div>
+        <div class="card-title" data-i18n="gfx_title">🛠️ Graphics Settings & Memory Optimizations</div>
         
         <div class="switch-row">
           <div>
-            <div style="font-weight: 600;">Parches de Rendimiento de Renderizado</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Activa la lectura directa de constantes, CBV y tablas de descriptores (-8ms en RX 7900 XTX).</div>
+            <div style="font-weight: 600;" data-i18n="gfx_patches_title">Renderer Performance Patches</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="gfx_patches_desc">Enables direct reads of constants heap, CBV and descriptor tables (-8ms frame time on RX 7900 XTX).</div>
           </div>
           <label class="switch"><input type="checkbox" id="chk-patches" checked><span class="slider"></span></label>
         </div>
 
         <div class="switch-row">
           <div>
-            <div style="font-weight: 600;">Estabilización de Luz Interior (Ambient Settle)</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Corrige la oscuridad repentina o destellos al entrar a edificios.</div>
+            <div style="font-weight: 600;" data-i18n="gfx_ambient_title">Ambient Interior Settle</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="gfx_ambient_desc">Fixes sudden room darkness or brightness flare when walking indoors.</div>
           </div>
           <label class="switch"><input type="checkbox" id="chk-ambient" checked><span class="slider"></span></label>
         </div>
 
         <div class="switch-row">
           <div>
-            <div style="font-weight: 600;">Modo Seguro (Safe Mode)</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Desactiva hilos asíncronos agresivos. Usar si el controlador de pantalla se reinicia.</div>
+            <div style="font-weight: 600;" data-i18n="gfx_safe_title">Safe Mode</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="gfx_safe_desc">Disables aggressive async worker threads. Enable if experiencing display driver resets.</div>
           </div>
           <label class="switch"><input type="checkbox" id="chk-safemode"><span class="slider"></span></label>
         </div>
 
         <div class="switch-row">
           <div>
-            <div style="font-weight: 600;">Escalado FSR 4K (PC FidelityFX)</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Activa la reconstrucción temporal a resolución 3840x2160.</div>
+            <div style="font-weight: 600;" data-i18n="gfx_fsr_title">PC FidelityFX FSR 4K</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="gfx_fsr_desc">Enables temporal upscaling to 3840x2160 resolution.</div>
           </div>
           <select id="sel-fsr" style="max-width: 200px;">
-            <option value="Off">Desactivado (Nativo)</option>
-            <option value="Quality">Calidad (2560x1440)</option>
-            <option value="Balanced">Equilibrado (2258x1270)</option>
-            <option value="Performance">Rendimiento (1920x1080)</option>
+            <option value="Off">Off (Native)</option>
+            <option value="Quality">Quality (2560x1440)</option>
+            <option value="Balanced">Balanced (2258x1270)</option>
+            <option value="Performance">Performance (1920x1080)</option>
           </select>
         </div>
       </div>
@@ -528,38 +540,38 @@
     <!-- Tab 4: Controls -->
     <section id="tab-controls" class="tab-content">
       <div class="card">
-        <div class="card-title">🎯 Mapeo de Controles (Teclado/Ratón vs Mando Xbox)</div>
+        <div class="card-title" data-i18n="ctrl_title">🎯 Controls Layout (Keyboard/Mouse vs Xbox Gamepad)</div>
         
         <div class="switch-row" style="margin-bottom: 20px;">
           <div>
-            <div style="font-weight: 600;">Modo Teclado y Ratón Estilo GTA V (PC)</div>
-            <div style="font-size: 12px; color: var(--text-muted);">Emula un mando XInput con control total de cámara por ratón y teclas PC típicas.</div>
+            <div style="font-weight: 600;" data-i18n="ctrl_kbm_title">GTA V PC Keyboard & Mouse Mode</div>
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="ctrl_kbm_desc">Emulates XInput controller with smooth mouse-look and standard PC shooter keybindings.</div>
           </div>
           <label class="switch"><input type="checkbox" id="chk-kbm" checked><span class="slider"></span></label>
         </div>
 
         <div class="grid-2">
           <div style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 10px;">
-            <h4 style="margin-bottom: 12px; color: var(--accent);">Acciones Principales</h4>
+            <h4 style="margin-bottom: 12px; color: var(--accent);" data-i18n="ctrl_combat">Combat & Interactions</h4>
             <div style="line-height: 2; font-size: 13px;">
-              <div><span class="key-badge">F2</span> o <span class="key-badge">`</span> : Bloquear / Liberar ratón</div>
-              <div><span class="key-badge">Click Izq</span> : Disparar (Gatillo RT)</div>
-              <div><span class="key-badge">Click Der</span> : Apuntar (Gatillo LT)</div>
-              <div><span class="key-badge">Shift</span> : Sprint / Correr (Botón A)</div>
-              <div><span class="key-badge">Espacio</span> : Saltar / Escalar (Botón X)</div>
-              <div><span class="key-badge">R</span> : Recargar (Botón B)</div>
-              <div><span class="key-badge">F</span> : Entrar a vehículo (Botón Y)</div>
+              <div><span class="key-badge">F2</span> or <span class="key-badge">`</span> : <span data-i18n="ctrl_lock">Toggle Mouse-Look Lock</span></div>
+              <div><span class="key-badge">Left Click</span> : <span data-i18n="ctrl_fire">Fire / Attack (RT)</span></div>
+              <div><span class="key-badge">Right Click</span> : <span data-i18n="ctrl_aim">Aim Down Sights (LT)</span></div>
+              <div><span class="key-badge">Shift</span> : <span data-i18n="ctrl_sprint">Sprint (A)</span></div>
+              <div><span class="key-badge">Space</span> : <span data-i18n="ctrl_jump">Jump / Climb (X)</span></div>
+              <div><span class="key-badge">R</span> : <span data-i18n="ctrl_reload">Reload (B)</span></div>
+              <div><span class="key-badge">F</span> : <span data-i18n="ctrl_enter">Enter Vehicle (Y)</span></div>
             </div>
           </div>
           <div style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 10px;">
-            <h4 style="margin-bottom: 12px; color: var(--accent);">Movimiento y Menús</h4>
+            <h4 style="margin-bottom: 12px; color: var(--accent);" data-i18n="ctrl_movement">Movement & Menus</h4>
             <div style="line-height: 2; font-size: 13px;">
-              <div><span class="key-badge">W A S D</span> : Movimiento del personaje</div>
-              <div><span class="key-badge">Tab</span> : Rueda de armas (Botón LB)</div>
-              <div><span class="key-badge">Q</span> : Cubrirse (Botón RB)</div>
-              <div><span class="key-badge">Ctrl</span> : Agacharse / Sigilo (L3)</div>
-              <div><span class="key-badge">V</span> : Cambiar cámara (View)</div>
-              <div><span class="key-badge">Esc</span> / <span class="key-badge">P</span> : Menú de Pausa</div>
+              <div><span class="key-badge">W A S D</span> : <span data-i18n="ctrl_move">Character Movement</span></div>
+              <div><span class="key-badge">Tab</span> : <span data-i18n="ctrl_wheel">Weapon Wheel (LB)</span></div>
+              <div><span class="key-badge">Q</span> : <span data-i18n="ctrl_cover">Take Cover (RB)</span></div>
+              <div><span class="key-badge">Ctrl</span> : <span data-i18n="ctrl_crouch">Crouch / Stealth (L3)</span></div>
+              <div><span class="key-badge">V</span> : <span data-i18n="ctrl_view">Switch Camera View</span></div>
+              <div><span class="key-badge">Esc</span> / <span class="key-badge">P</span> : <span data-i18n="ctrl_pause">Pause Menu</span></div>
             </div>
           </div>
         </div>
@@ -569,21 +581,21 @@
     <!-- Tab 5: Shaders -->
     <section id="tab-shaders" class="tab-content">
       <div class="card">
-        <div class="card-title">🔮 Precompilador Anticipado de Shaders (AOT)</div>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-          Traduce los más de 25,000 shaders del formato binario de Xbox a Direct3D 12 (DXIL) antes de iniciar el juego para evitar tirones (*stuttering*) durante la partida.
+        <div class="card-title" data-i18n="shd_title">🔮 Ahead-Of-Time (AOT) Shader Precompiler</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="shd_desc">
+          Translates over 25,000 console binary shaders to Direct3D 12 (DXIL) before starting the game to prevent in-game stuttering.
         </p>
 
         <div class="progress-bar-container">
           <div id="shader-progress-fill" class="progress-bar-fill"></div>
         </div>
         <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
-          <span id="shader-status-text">Listo para iniciar traducción.</span>
+          <span id="shader-status-text" data-i18n="shd_ready">Ready to begin translation.</span>
           <span id="shader-percent-text">0%</span>
         </div>
 
-        <button class="action-btn" style="background: var(--accent);" onclick="startShaderPrecompile()">
-          ⚡ Traducir Shaders Ahora
+        <button class="action-btn" style="background: var(--accent);" onclick="startShaderPrecompile()" data-i18n="shd_btn">
+          ⚡ Translate Shaders Now
         </button>
       </div>
     </section>
@@ -592,21 +604,177 @@
     <section id="tab-logs" class="tab-content">
       <div class="card">
         <div class="card-title" style="justify-content: space-between;">
-          <span>📋 Consola de Diagnóstico en Tiempo Real</span>
-          <button class="action-btn" onclick="copyLogs()">Copiar Reporte</button>
+          <span data-i18n="logs_title">📋 Real-Time Diagnostic Console</span>
+          <button class="action-btn" onclick="copyLogs()" data-i18n="logs_copy">Copy Report</button>
         </div>
         <div id="terminal-view" class="terminal">
-          <div class="terminal-line">[INFO] VIctory Launcher v0.1.0 inicializado.</div>
-          <div class="terminal-line">[INFO] Buscando adaptadores Direct3D 12 compatibles...</div>
+          <div class="terminal-line">[INFO] VIctory Launcher initialized.</div>
+          <div class="terminal-line">[INFO] Probing Direct3D 12 compatible adapters...</div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Frontend Logic -->
+  <!-- Internationalization & Frontend Logic -->
   <script>
+    let currentLang = 'en';
     let currentProfile = 'SeriesS';
+
+    const translations = {
+      en: {
+        brand_sub: "Compatibility Manager",
+        nav_dashboard: "🎮 Dashboard",
+        nav_hardware: "⚡ Hardware",
+        nav_graphics: "🛠️ Graphics",
+        nav_controls: "🎯 Controls",
+        nav_shaders: "🔮 Shaders",
+        nav_logs: "📋 Logs",
+        hero_desc: "Running natively on Windows via decoupled Xbox Series X|S compatibility architecture.",
+        badge_hw_ready: "✅ Hardware AVX2 Ready",
+        badge_dump_checking: "⏳ Verifying Dump...",
+        btn_play: "LAUNCH GAME",
+        dump_title: "📁 Decrypted Game Dump Location",
+        btn_verify: "Verify",
+        dump_hint: "Enter the folder containing the <code>MicrosoftGame.config</code> manifest and the main game <code>.exe</code>.",
+        presets_title: "⚡ 1-Click Performance Presets",
+        profile_s_title: "🎮 Series S (1080p)",
+        profile_s_desc: "Recommended for GPUs with 16 GB or less VRAM. Maximum stability and smooth frame pacing.",
+        profile_xb_title: "⚖️ Series X Balanced",
+        profile_xb_desc: "1440p internal with 4K FSR. Renderer patches enabled (-4.7ms frame time saving).",
+        profile_xq_title: "💎 Series X Quality 4K",
+        profile_xq_desc: "2560x1440 input scaled to 3840x2160 output via AMD FidelityFX FSR.",
+        profile_rt_title: "🌟 Ray Tracing Ultra",
+        profile_rt_desc: "Enables BVH builder and indirect RT lighting. Requires high-end GPU (RX 7900 XTX / RTX 4080+).",
+        hw_title: "⚡ System Hardware Diagnostic Report",
+        hw_cpu_lbl: "Processor (CPU)",
+        hw_avx2_ok: "AVX2 Detected",
+        hw_ram_lbl: "System RAM",
+        hw_ram_ok: "Sufficient",
+        hw_gpu_lbl: "Primary GPU",
+        hw_vram_ok: "VRAM Ready",
+        hw_commit_lbl: "Commit Limit (Swap)",
+        hw_commit_ok: "Safe (No 1455 Risk)",
+        hw_rec_title: "💡 Smart System Recommendations:",
+        gfx_title: "🛠️ Graphics Settings & Memory Optimizations",
+        gfx_patches_title: "Renderer Performance Patches",
+        gfx_patches_desc: "Enables direct reads of constants heap, CBV and descriptor tables (-8ms frame time on RX 7900 XTX).",
+        gfx_ambient_title: "Ambient Interior Settle",
+        gfx_ambient_desc: "Fixes sudden room darkness or brightness flare when walking indoors.",
+        gfx_safe_title: "Safe Mode",
+        gfx_safe_desc: "Disables aggressive async worker threads. Enable if experiencing display driver resets.",
+        gfx_fsr_title: "PC FidelityFX FSR 4K",
+        gfx_fsr_desc: "Enables temporal upscaling to 3840x2160 resolution.",
+        ctrl_title: "🎯 Controls Layout (Keyboard/Mouse vs Xbox Gamepad)",
+        ctrl_kbm_title: "GTA V PC Keyboard & Mouse Mode",
+        ctrl_kbm_desc: "Emulates XInput controller with smooth mouse-look and standard PC shooter keybindings.",
+        ctrl_combat: "Combat & Interactions",
+        ctrl_lock: "Toggle Mouse-Look Lock",
+        ctrl_fire: "Fire / Attack (RT)",
+        ctrl_aim: "Aim Down Sights (LT)",
+        ctrl_sprint: "Sprint (A)",
+        ctrl_jump: "Jump / Climb (X)",
+        ctrl_reload: "Reload (B)",
+        ctrl_enter: "Enter Vehicle (Y)",
+        ctrl_movement: "Movement & Menus",
+        ctrl_move: "Character Movement",
+        ctrl_wheel: "Weapon Wheel (LB)",
+        ctrl_cover: "Take Cover (RB)",
+        ctrl_crouch: "Crouch / Stealth (L3)",
+        ctrl_view: "Switch Camera View",
+        ctrl_pause: "Pause Menu",
+        shd_title: "🔮 Ahead-Of-Time (AOT) Shader Precompiler",
+        shd_desc: "Translates over 25,000 console binary shaders to Direct3D 12 (DXIL) before starting the game to prevent in-game stuttering.",
+        shd_ready: "Ready to begin translation.",
+        shd_btn: "⚡ Translate Shaders Now",
+        logs_title: "📋 Real-Time Diagnostic Console",
+        logs_copy: "Copy Report"
+      },
+      es: {
+        brand_sub: "Gestor de Compatibilidad",
+        nav_dashboard: "🎮 Dashboard",
+        nav_hardware: "⚡ Diagnóstico",
+        nav_graphics: "🛠️ Gráficos",
+        nav_controls: "🎯 Controles",
+        nav_shaders: "🔮 Shaders",
+        nav_logs: "📋 Logs",
+        hero_desc: "Ejecutando en Windows nativo mediante la capa de compatibilidad desacoplada de Xbox Series X|S.",
+        badge_hw_ready: "✅ Hardware AVX2 Listo",
+        badge_dump_checking: "⏳ Verificando Volcado...",
+        btn_play: "INICIAR JUEGO",
+        dump_title: "📁 Ubicación del Volcado de Juego (Descifrado)",
+        btn_verify: "Verificar",
+        dump_hint: "Introduce la carpeta que contiene el archivo <code>MicrosoftGame.config</code> y el ejecutable <code>.exe</code>.",
+        presets_title: "⚡ Perfiles de Rendimiento Preconfigurados",
+        profile_s_title: "🎮 Serie S (1080p)",
+        profile_s_desc: "Recomendado para GPUs con 16 GB o menos de VRAM. Mayor estabilidad y fluidez.",
+        profile_xb_title: "⚖️ Serie X Equilibrado",
+        profile_xb_desc: "1440p con FSR 4K. Máximo aprovechamiento de parches de renderizado (-4.7ms por frame).",
+        profile_xq_title: "💎 Serie X Calidad 4K",
+        profile_xq_desc: "Entrada 2560x1440 con escalado a 3840x2160 mediante AMD FidelityFX FSR.",
+        profile_rt_title: "🌟 Trazado de Rayos",
+        profile_rt_desc: "Activa el motor BVH y luz indirecta por RT. Requiere GPU de gama muy alta (RX 7900 XTX / RTX 4080+).",
+        hw_title: "⚡ Informe de Diagnóstico de Hardware del Sistema",
+        hw_cpu_lbl: "Procesador (CPU)",
+        hw_avx2_ok: "AVX2 Detectado",
+        hw_ram_lbl: "Memoria RAM",
+        hw_ram_ok: "Suficiente",
+        hw_gpu_lbl: "GPU Primaria",
+        hw_vram_ok: "VRAM OK",
+        hw_commit_lbl: "Límite Commit (Swap)",
+        hw_commit_ok: "Sin riesgo 1455",
+        hw_rec_title: "💡 Recomendaciones automáticas del asistente:",
+        gfx_title: "🛠️ Ajustes Gráficos y Optimizaciones de Memoria",
+        gfx_patches_title: "Parches de Rendimiento de Renderizado",
+        gfx_patches_desc: "Activa la lectura directa de constantes, CBV y tablas de descriptores (-8ms en RX 7900 XTX).",
+        gfx_ambient_title: "Estabilización de Luz Interior (Ambient Settle)",
+        gfx_ambient_desc: "Corrige la oscuridad repentina o destellos al entrar a edificios.",
+        gfx_safe_title: "Modo Seguro (Safe Mode)",
+        gfx_safe_desc: "Desactiva hilos asíncronos agresivos. Usar si el controlador de pantalla se reinicia.",
+        gfx_fsr_title: "Escalado FSR 4K (PC FidelityFX)",
+        gfx_fsr_desc: "Activa la reconstrucción temporal a resolución 3840x2160.",
+        ctrl_title: "🎯 Mapeo de Controles (Teclado/Ratón vs Mando Xbox)",
+        ctrl_kbm_title: "Modo Teclado y Ratón Estilo GTA V (PC)",
+        ctrl_kbm_desc: "Emula un mando XInput con control total de cámara por ratón y teclas PC típicas.",
+        ctrl_combat: "Acciones Principales",
+        ctrl_lock: "Bloquear / Liberar ratón",
+        ctrl_fire: "Disparar (Gatillo RT)",
+        ctrl_aim: "Apuntar (Gatillo LT)",
+        ctrl_sprint: "Sprint / Correr (Botón A)",
+        ctrl_jump: "Saltar / Escalar (Botón X)",
+        ctrl_reload: "Recargar (Botón B)",
+        ctrl_enter: "Entrar a vehículo (Botón Y)",
+        ctrl_movement: "Movimiento y Menús",
+        ctrl_move: "Movimiento del personaje",
+        ctrl_wheel: "Rueda de armas (Botón LB)",
+        ctrl_cover: "Cubrirse (Botón RB)",
+        ctrl_crouch: "Agacharse / Sigilo (L3)",
+        ctrl_view: "Cambiar cámara (View)",
+        ctrl_pause: "Menú de Pausa",
+        shd_title: "🔮 Precompilador Anticipado de Shaders (AOT)",
+        shd_desc: "Traduce los más de 25,000 shaders del formato binario de Xbox a Direct3D 12 (DXIL) antes de iniciar el juego para evitar tirones (*stuttering*) durante la partida.",
+        shd_ready: "Listo para iniciar traducción.",
+        shd_btn: "⚡ Traducir Shaders Ahora",
+        logs_title: "📋 Consola de Diagnóstico en Tiempo Real",
+        logs_copy: "Copiar Reporte"
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      const dict = translations[lang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      localStorage.setItem('victory_lang', lang);
+      log(`[LANG] Interface language set to: ${lang.toUpperCase()}`);
+    }
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -614,8 +782,6 @@
       
       const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.add('active');
-      
-      // Update nav button state
       event.target.classList.add('active');
     }
 
@@ -623,7 +789,7 @@
       currentProfile = profile;
       document.querySelectorAll('.profile-card').forEach(el => el.classList.remove('selected'));
       element.classList.add('selected');
-      log(`[CONFIG] Perfil seleccionado: ${profile}`);
+      log(`[CONFIG] Selected profile: ${profile}`);
     }
 
     function log(message, type = 'info') {
@@ -652,16 +818,16 @@
             li.textContent = r;
             recList.appendChild(li);
           });
-          log(`[HW] Hardware detectado: CPU ${sys.cpu_name}, RAM ${sys.total_ram_gb.toFixed(1)}GB`);
+          log(`[HW] Hardware detected: CPU ${sys.cpu_name}, RAM ${sys.total_ram_gb.toFixed(1)}GB`);
         }
       } catch (e) {
-        log('[WARN] Modo demostración local (Servidor API desconectado)', 'warn');
+        log('[WARN] Demo mode (backend offline)', 'warn');
       }
     }
 
     async function validateDirectory(path) {
       if (!path) return;
-      log(`[DUMP] Verificando ruta: ${path}...`);
+      log(`[DUMP] Verifying path: ${path}...`);
       try {
         const res = await fetch('/api/validate', {
           method: 'POST',
@@ -674,23 +840,23 @@
           const badge = document.getElementById('badge-dump-status');
           if (rep.is_valid) {
             badge.className = 'badge badge-ok';
-            badge.textContent = '✅ Volcado Válido';
-            details.innerHTML = `<strong>${rep.display_name || 'GTA VI'}</strong> (${rep.title_id || 'Xbox Series'})<br>Ejecutable: <code>${rep.executable_name}</code> (${rep.companion_dlls_count} DLLs detectadas)`;
-            log(`[DUMP] Paquete válido: ${rep.executable_name}`, 'success');
+            badge.textContent = currentLang === 'es' ? '✅ Volcado Válido' : '✅ Valid Dump';
+            details.innerHTML = `<strong>${rep.display_name || 'GTA VI'}</strong> (${rep.title_id || 'Xbox Series'})<br>Executable: <code>${rep.executable_name}</code> (${rep.companion_dlls_count} DLLs detected)`;
+            log(`[DUMP] Valid package: ${rep.executable_name}`, 'success');
           } else {
             badge.className = 'badge badge-err';
-            badge.textContent = '❌ Volcado Incompleto';
+            badge.textContent = currentLang === 'es' ? '❌ Incompleto' : '❌ Incomplete Dump';
             details.innerHTML = `<span style="color:var(--red);">${rep.status_message}</span>`;
             log(`[DUMP] ${rep.status_message}`, 'err');
           }
         }
       } catch (e) {
-        log('[WARN] Error al validar volcado con el backend', 'warn');
+        log('[WARN] Error validating dump with backend', 'warn');
       }
     }
 
     function startShaderPrecompile() {
-      log('[SHADERS] Iniciando traducción de shaders AOT...');
+      log('[SHADERS] Translating AOT shaders...');
       let progress = 0;
       const fill = document.getElementById('shader-progress-fill');
       const text = document.getElementById('shader-percent-text');
@@ -701,10 +867,14 @@
         if (progress >= 100) {
           progress = 100;
           clearInterval(interval);
-          status.textContent = '¡25,790 shaders traducidos y cacheados exitosamente!';
-          log('[SHADERS] Traducción completada al 100%', 'success');
+          status.textContent = currentLang === 'es' 
+            ? '¡25,790 shaders traducidos y cacheados exitosamente!'
+            : '25,790 shaders successfully translated & cached!';
+          log('[SHADERS] Translation 100% complete', 'success');
         } else {
-          status.textContent = `Traduciendo programas de cómputo y mallas (${Math.floor(progress * 257)}/25,790)...`;
+          status.textContent = currentLang === 'es'
+            ? `Traduciendo programas de cómputo y mallas (${Math.floor(progress * 257)}/25,790)...`
+            : `Translating mesh & compute shaders (${Math.floor(progress * 257)}/25,790)...`;
         }
         fill.style.width = progress + '%';
         text.textContent = progress + '%';
@@ -715,27 +885,29 @@
       const btn = document.getElementById('btn-play');
       btn.style.opacity = '0.5';
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳</span> INICIANDO...';
-      log(`[LAUNCH] Arrancando juego con perfil [${currentProfile}]...`);
-      log('[LAUNCH] Variables de entorno generadas y aplicadas.');
-      log('[LAUNCH] Montando almacenamiento de paquete en G:\\ y temporales en T:\\...');
+      btn.innerHTML = '<span>⏳</span> ' + (currentLang === 'es' ? 'INICIANDO...' : 'STARTING...');
+      log(`[LAUNCH] Starting title with profile [${currentProfile}]...`);
+      log('[LAUNCH] Environment variables applied.');
+      log('[LAUNCH] Virtual package drives mounted (G:\\ and T:\\)...');
 
       setTimeout(() => {
         btn.style.opacity = '1';
         btn.disabled = false;
-        btn.innerHTML = '<span>⏹️</span> DETENER';
+        btn.innerHTML = '<span>⏹️</span> ' + (currentLang === 'es' ? 'DETENER' : 'STOP');
         btn.style.background = 'linear-gradient(135deg, #ef4444, #b91c1c)';
-        log('[LAUNCH] Proceso de juego vinculado (x86-64). Direct3D 12 activo.', 'success');
+        log('[LAUNCH] Game process mapped (x86-64). Direct3D 12 swapchain active.', 'success');
       }, 1500);
     }
 
     function copyLogs() {
       const text = document.getElementById('terminal-view').innerText;
       navigator.clipboard.writeText(text);
-      alert('Reporte de logs copiado al portapapeles.');
+      alert(currentLang === 'es' ? 'Reporte de logs copiado al portapapeles.' : 'Logs copied to clipboard.');
     }
 
     window.onload = () => {
+      const savedLang = localStorage.getItem('victory_lang') || 'en';
+      setLanguage(savedLang);
       fetchSystemData();
     };
   </script>

@@ -81,19 +81,19 @@ pub fn validate_dump_directory(dir: &Path) -> DumpValidationReport {
 
     let mut missing_items = Vec::new();
     if !has_manifest {
-        missing_items.push("Falta el archivo de manifiesto 'MicrosoftGame.config' en la raíz.".into());
+        missing_items.push("Missing 'MicrosoftGame.config' manifest in root directory.".into());
     }
     if exe_path.is_none() {
-        missing_items.push("No se encontró ningún archivo ejecutable (.exe) de Xbox Series en la carpeta.".into());
+        missing_items.push("No Xbox Series executable (.exe) found in directory.".into());
     }
 
     let is_valid = exe_path.is_some() && has_manifest;
     let status_message = if is_valid {
-        "Volcado descifrado válido y listo para ejecutar.".into()
+        "Valid decrypted package dump ready to launch.".into()
     } else if exe_path.is_some() && !has_manifest {
-        "Ejecutable encontrado, pero falta MicrosoftGame.config para identificar el paquete.".into()
+        "Executable found, but missing MicrosoftGame.config manifest.".into()
     } else {
-        "El directorio no contiene un volcado de juego de Xbox Series reconocible.".into()
+        "Directory does not contain a recognizable Xbox Series game dump.".into()
     };
 
     let exe_name = exe_path.as_ref().and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_string()));

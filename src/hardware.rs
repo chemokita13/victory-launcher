@@ -57,25 +57,25 @@ pub fn probe_system() -> SystemReport {
 
     if !has_avx2 {
         is_compatible = false;
-        recommendations.push("Tu CPU no soporta instrucciones AVX2 requeridas por binarios de Xbox Series.".into());
+        recommendations.push("Your CPU does not support AVX2 instructions required by Xbox Series binaries.".into());
     }
 
     if total_ram_gb < 28.0 {
         recommendations.push(format!(
-            "Tienes {:.1} GB de RAM. VIctory recomienda 64 GB (o mínimo 32 GB). Aumenta tu archivo de paginación de Windows para evitar errores 1455.",
+            "System RAM detected: {:.1} GB. VIctory recommends 64 GB (minimum 32 GB). Increase your Windows paging file (commit limit) to prevent Error 1455.",
             total_ram_gb
         ));
     }
 
     if gpu_vram_gb > 0.0 && gpu_vram_gb < 15.0 {
         recommendations.push(format!(
-            "Detectada GPU con {:.1} GB de VRAM. Se recomienda usar el perfil 'Series S' (1080p) para prevenir falta de memoria en tarjeta.",
+            "GPU VRAM detected: {:.1} GB. The 'Series S' profile (1080p) is strongly recommended to prevent video memory exhaustion.",
             gpu_vram_gb
         ));
     }
 
     if recommendations.is_empty() {
-        recommendations.push("¡Tu sistema cumple con los requisitos recomendados para ejecutar la capa VIctory!".into());
+        recommendations.push("Your system meets the recommended hardware specifications for the VIctory layer!".into());
     }
 
     SystemReport {

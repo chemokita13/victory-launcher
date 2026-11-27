@@ -2,170 +2,181 @@
 
 # ⚡ VIctory Launcher & Manager
 
-### *La interfaz gráfica definitiva de 1 solo clic para la capa de compatibilidad VIctory (Xbox Series a PC)*
+### *The 1-Click Graphical Launcher for the VIctory Xbox Series to PC Compatibility Layer*
+
+[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](#)
+[![Español](https://img.shields.io/badge/Idioma-Espa%C3%B1ol-orange?style=for-the-badge)](README.es.md)
+
+<br/>
 
 [![GitHub Release](https://img.shields.io/github/v/release/your-username/victory-launcher?include_prereleases&color=7c3aed&style=for-the-badge&logo=github)](../../releases)
-[![Platform](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
 [![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ec4899?style=for-the-badge&logo=directx)](https://developer.microsoft.com)
-[![Zero Terminal](https://img.shields.io/badge/Uso-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](../../releases)
-[![License: GPL v3](https://img.shields.io/badge/Licencia-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
+[![Zero Terminal](https://img.shields.io/badge/Experience-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](../../releases)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
 
 <br/>
 
 <p align="center">
-  <b>Ejecuta títulos de Xbox Series en tu PC sin tocar la terminal, sin compilar código y sin configurar scripts complejos.</b><br/>
-  Diseñado para que cualquier jugador pueda disfrutar de la tecnología de compatibilidad nativa en segundos.
+  <b>Run Xbox Series titles natively on your PC without touching a terminal, without compiling source code, and without configuring obscure scripts.</b><br/>
+  Designed so any gamer can experience native compatibility technology in seconds.
 </p>
 
 ---
 
-### 📥 Descarga Rápida (Zero-Terminal)
+### 📥 Fast Download (Zero-Terminal)
 
-No necesitas instalar Rust, ni Visual Studio, ni Python. Solo descarga y ejecuta:
+No need to install Rust, Visual Studio, or Python. Just download and play:
 
-| Versión | Enlace de Descarga | Descripción |
+| Package | Download Link | Description |
 | :--- | :---: | :--- |
-| **Instalador de Windows** | [**⬇️ Descargar VIctory-Launcher-Setup-x64.exe**](../../releases/latest) | Instalación guiada en un clic con accesos directos. |
-| **Versión Portable (.zip)** | [**📦 Descargar VIctory-Launcher-Portable-x64.zip**](../../releases/latest) | Sin instalación. Descomprimir en cualquier carpeta y ejecutar. |
+| **Windows Installer** | [**⬇️ Download VIctory-Launcher-Setup-x64.exe**](../../releases/latest) | 1-Click installer with desktop shortcuts. |
+| **Portable Version (.zip)** | [**📦 Download VIctory-Launcher-Portable-x64.zip**](../../releases/latest) | No installation required. Unzip anywhere and launch. |
 
 ---
 
 </div>
 
-## ✨ ¿Por qué usar VIctory Launcher?
+## 🌐 Language / Idioma
+- 🇬🇧 **[English](README.md)** (Default)
+- 🇪🇸 **[Español](README.es.md)** (Versión en Español)
 
-La capa de compatibilidad **VIctory** permite ejecutar código de títulos de Xbox Series directamente sobre Windows y DirectX 12. Sin embargo, su configuración manual habitual es intimidante: requiere compilar desde código fuente, editar archivos `.toml` a mano y escribir comandos de PowerShell con variables de entorno oscuras.
+---
 
-**VIctory Launcher** elimina todas esas barreras con una experiencia visual moderna, fluida y automatizada:
+## ✨ Why VIctory Launcher?
+
+The underlying **VIctory** compatibility layer natively executes Xbox Series x86-64 code directly on Windows and DirectX 12. However, manual setup is notoriously complex: compiling from source, editing `.toml` files, and passing dozens of cryptic PowerShell environment flags.
+
+**VIctory Launcher** eliminates every barrier with an intuitive, modern, automated interface:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ ⚡ VIctory Launcher — Centro de Control Cyber-Glass                         │
+│ ⚡ VIctory Launcher — Cyber-Glass Control Center                            │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  [🎮 Dashboard]  [⚡ Diagnóstico]  [🛠️ Gráficos]  [🎯 Controles]  [🔮 Shaders] │
+│  [🎮 Dashboard]  [⚡ Hardware]  [🛠️ Graphics]  [🎯 Controls]  [🔮 Shaders]   │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│  ESTADO DE HARDWARE:                                                        │
-│  ✅ CPU: AVX2 Detectado      ✅ RAM: 32 GB OK        ✅ GPU: Direct3D 12 OK  │
+│  SYSTEM STATUS:                                                             │
+│  ✅ CPU: AVX2 Verified       ✅ RAM: 32 GB OK        ✅ GPU: Direct3D 12 OK  │
 │                                                                             │
-│  UBICACIÓN DEL JUEGO:                                                       │
-│  📁 D:\Juegos\Xbox\GTAVI_Dump\            [ ✅ Volcado Válido y Completo ] │
+│  GAME DUMP FOLDER:                                                          │
+│  📁 D:\Games\Xbox\GTAVI_Dump\            [ ✅ Valid Decrypted Package ]    │
 │                                                                             │
-│  PERFIL SELECCIONADO:                                                       │
-│  [ 🎮 Serie S (1080p) ]  [ ⚖️ Serie X Equilibrado ]  [ 💎 Serie X 4K FSR ]  │
+│  ACTIVE PRESET:                                                             │
+│  [ 🎮 Series S (1080p) ]  [ ⚖️ Series X Balanced ]  [ 💎 Series X 4K FSR ]  │
 │                                                                             │
 │                ┌──────────────────────────────────────┐                     │
-│                │        ▶   INICIAR JUEGO (1-CLICK)   │                     │
+│                │        ▶   LAUNCH GAME (1-CLICK)     │                     │
 │                └──────────────────────────────────────┘                     │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🚀 Inicio Rápido en 3 Pasos (Guía para Principiantes)
+## 🚀 Quick Start in 3 Steps (Beginner's Guide)
 
-### 1️⃣ Paso 1: Descarga la aplicación
-Descarga el instalador o la versión portable desde la sección de [Releases](../../releases/latest).
+### 1️⃣ Step 1: Download the application
+Download the installer or portable `.zip` from the [Releases](../../releases/latest) page.
 
-### 2️⃣ Paso 2: Selecciona la carpeta de tu juego
-Abre **VIctory Launcher**. En la pestaña principal, pulsa sobre **"Ubicación del Volcado"** y selecciona la carpeta donde tienes extraído tu juego legal de Xbox Series.
-- La aplicación verificará automáticamente que contenga el archivo `MicrosoftGame.config`, el ejecutable y sus bibliotecas `.dll`.
+### 2️⃣ Step 2: Select your game folder
+Launch **VIctory Launcher**. On the Dashboard, browse to your decrypted Xbox Series game folder.
+- The app automatically verifies that `MicrosoftGame.config`, the main `.exe`, and companion `.dll` files are present.
 
-### 3️⃣ Paso 3: Elige tu perfil y pulsa "INICIAR JUEGO"
-- **¿Tienes una GPU de 16 GB o menos?** Selecciona **"🎮 Serie S (1080p)"** para la mejor fluidez y estabilidad.
-- **¿Tienes una GPU de gama alta (como la RX 7900 XTX con 24 GB)?** Selecciona **"💎 Serie X 4K con FSR"** o activa el **Trazado de Rayos**.
-- Pulsa el botón verde **INICIAR JUEGO**. ¡La aplicación se encargará de todo el trabajo técnico en segundo plano!
-
----
-
-## 🌟 Características Principales
-
-### 🔍 Diagnóstico Preventivo de Hardware (Evita Cuelgues)
-- Analiza tu PC antes de arrancar: comprueba si tu procesador soporta **AVX2**, si tu GPU es compatible con **DirectX 12 Shader Model 6.6** y el estado de la VRAM.
-- Avisa automáticamente si tu archivo de paginación de Windows es insuficiente para evitar el temido **Error de memoria 1455**.
-
-### 🎯 Soporte Completo para Teclado y Ratón (Estilo GTA V PC)
-- ¿No tienes mando? VIctory Launcher activa un mapeo nativo para teclado y ratón estilo PC:
-  - `F2` o tecla `` ` `` (arriba del Tab): Bloquea y oculta el ratón para apuntado libre tipo shooter.
-  - `Click Izquierdo`: Disparo (Gatillo RT)
-  - `Click Derecho`: Apuntar con la mira (Gatillo LT)
-  - `Shift` / `Espacio` / `F` / `R`: Sprint, Salto, Subir a vehículos y Recarga.
-  - Sensibilidad e inversión de eje Y ajustables con deslizadores visuales.
-
-### 🔮 Precompilador Visual de Shaders (Sin Stuttering)
-- Traduce los más de 25,000 shaders binarios de consola a Direct3D 12 antes de entrar al mundo.
-- Olvídate de los tirones en plena partida gracias a su barra de progreso interactiva en tiempo real.
-
-### 🛠️ Ajustes de Rendimiento y Escalado FSR
-- Selector visual de **AMD FidelityFX Super Resolution (FSR)** en modos Calidad, Equilibrado y Rendimiento.
-- Activador de parches de optimización de memoria de renderizado (-8 ms de tiempo de cuadro en tarjetas AMD).
-- Estabilización automática de iluminación ambiental en interiores.
+### 3️⃣ Step 3: Choose your preset & click "LAUNCH GAME"
+- **Using a 12–16 GB VRAM GPU?** Pick **"🎮 Series S (1080p)"** for optimal frame pacing and stability.
+- **Using a 24 GB GPU (such as AMD RX 7900 XTX)?** Pick **"💎 Series X 4K FSR"** or enable **Ray Tracing**.
+- Click the green **LAUNCH GAME** button. Everything else is handled automatically!
 
 ---
 
-## ❓ Preguntas Frecuentes (FAQ)
+## 🌟 Key Features
+
+### 🔍 Pre-Flight Hardware Diagnostics (Prevents Crashes)
+- Scans your PC before booting: validates **AVX2**, **Direct3D 12 Shader Model 6.6**, and available VRAM.
+- Automatically calculates system commit space to prevent Windows virtual memory **Error 1455**.
+
+### 🎯 Full GTA V PC Keyboard & Mouse Support
+- No gamepad? VIctory Launcher includes full PC-style keyboard and mouse emulation:
+  - `F2` or `` ` `` (Tilde): Lock/unlock cursor for smooth mouse-look.
+  - `Left Click`: Attack / Fire (RT)
+  - `Right Click`: Aim Down Sights (LT)
+  - `Shift` / `Space` / `F` / `R`: Sprint (A), Jump (X), Enter Vehicle (Y), Reload (B).
+  - Adjustable sensitivity and mouse inversion sliders.
+
+### 🔮 Ahead-Of-Time (AOT) Shader Precompiler
+- Translates over 25,000 console binary shaders to Direct3D 12 (DXIL) before entering the world.
+- Eliminates in-game stuttering with an interactive, real-time progress bar.
+
+### 🛠️ Visual Performance & FSR Scaling Presets
+- 1-click **AMD FidelityFX Super Resolution (FSR)** modes (Quality, Balanced, Performance).
+- Direct render-patches toggle: constant heap and CBV bypasses (-8 ms frame time uplift on RX 7900 XTX).
+- Ambient light settling fixes interior darkness when transitioning indoors.
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><b>¿En qué formato debe estar el juego?</b></summary>
+<summary><b>What format does the game need to be in?</b></summary>
 <br/>
-El juego debe ser un <b>volcado descifrado en archivos sueltos (loose dump)</b> de la versión de <b>Xbox Series X o Series S</b>.
+The game must be a <b>loose, decrypted package dump</b> of the <b>Xbox Series X or Series S</b> release.
 <br/><br/>
 <ul>
-  <li>❌ <b>NO sirven:</b> Imágenes ISO sin extraer, instaladores tradicionales de PC ni archivos <code>.xvc</code> cifrados de la tienda de Microsoft.</li>
-  <li>✅ <b>SÍ sirve:</b> La carpeta extraída y descifrada que contiene el ejecutable principal (<code>.exe</code>), las DLLs asociadas del juego, las subcarpetas de datos y el archivo de manifiesto <code>MicrosoftGame.config</code> en la raíz.</li>
+  <li>❌ <b>DOES NOT WORK:</b> Unextracted ISO images, traditional PC installers, or encrypted <code>.xvc</code> / <code>.msixvc</code> store downloads.</li>
+  <li>✅ <b>REQUIRED:</b> An extracted folder containing the main executable (<code>.exe</code>), title DLLs, data containers, and the <code>MicrosoftGame.config</code> manifest file in the root directory.</li>
 </ul>
 </details>
 
 <details>
-<summary><b>¿Qué rendimiento puedo esperar hoy?</b></summary>
+<summary><b>What performance should I expect today?</b></summary>
 <br/>
-La capa de compatibilidad se encuentra en desarrollo activo por la comunidad de código abierto:
+The compatibility layer is actively being developed by open-source contributors:
 <ul>
-  <li><b>En AMD Radeon RX 7900 XTX (24 GB VRAM):</b> Ronda los <b>19 a 22 FPS</b> en exteriores con el perfil Serie S a 1080p, con tiempos de cuadro en torno a 45 ms.</li>
-  <li><b>En tarjetas de 12-16 GB (NVIDIA RTX 4070 / RX 6700 XT):</b> Se recomienda el perfil Serie S y modo seguro para evitar la saturación de memoria de vídeo.</li>
-  <li>Se trata de un proyecto experimental enfocado en la investigación y viabilidad técnica; se actualiza periódicamente con mejoras de rendimiento y estabilidad.</li>
+  <li><b>On AMD Radeon RX 7900 XTX (24 GB VRAM):</b> Approximately <b>19 to 22 FPS</b> outdoors with the Series S 1080p profile (~45 ms frame times).</li>
+  <li><b>On 12–16 GB GPUs (RTX 4070 / RX 6700 XT):</b> Series S profile is strongly advised to prevent video memory exhaustion.</li>
+  <li>This is an ongoing research project focused on feasibility and native translation; performance updates are released continuously.</li>
 </ul>
 </details>
 
 <details>
-<summary><b>¿Este programa incluye el juego?</b></summary>
+<summary><b>Does this software include game files?</b></summary>
 <br/>
-<b>No.</b> Por motivos legales y de respeto a los derechos de autor, este repositorio <b>NO contiene ni distribuye ningún archivo, código, modelo ni asset del juego</b>. Debes proporcionar tu propia copia legal volcada desde tu consola.
+<b>No.</b> Under strict copyright and legal compliance, this repository <b>does NOT contain, host, or distribute any game files, code, or assets</b>. You must provide your own legally acquired copy dumped from your console.
 </details>
 
 <details>
-<summary><b>¿Funciona en Windows 10 y Windows 11?</b></summary>
+<summary><b>Does it work on Windows 10 and 11?</b></summary>
 <br/>
-Sí, es totalmente compatible con ambas versiones de 64 bits de Windows (requiere Direct3D 12 con Shader Model 6.6).
+Yes, fully compatible with both 64-bit Windows 10 (21H2+) and Windows 11 with Direct3D 12 Shader Model 6.6 support.
 </details>
 
 ---
 
-## 🖥️ Requisitos del Sistema
+## 🖥️ System Requirements
 
-| Componente | Requisitos Mínimos | Requisitos Recomendados |
+| Component | Minimum Requirements | Recommended Specifications |
 | :--- | :--- | :--- |
-| **Sistema Operativo** | Windows 10 x64 (Versión 21H2 o superior) | Windows 11 x64 actualizado |
-| **Procesador (CPU)** | 4 núcleos con soporte **AVX2** (Intel 8th Gen+ / Ryzen 2000+) | 8 núcleos o más (Intel 12th Gen+ / Ryzen 5000+) |
-| **Memoria RAM** | 32 GB de RAM + 30 GB de archivo de paginación | **64 GB de RAM del sistema** |
-| **Tarjeta Gráfica (GPU)** | GPU DirectX 12 con Shader Model 6.6 y Mesh Shaders (12 GB VRAM) | **AMD Radeon RX 7900 XTX (24 GB VRAM)** o superior |
-| **Almacenamiento** | Disco SSD rápido (NVMe recomendado) | SSD NVMe PCIe 4.0 |
+| **Operating System** | Windows 10 x64 (21H2+) | Windows 11 x64 (latest build) |
+| **Processor (CPU)** | 4 cores with **AVX2** support (Intel 8th Gen+ / Ryzen 2000+) | 8+ cores (Intel 12th Gen+ / Ryzen 5000+) |
+| **System Memory (RAM)** | 32 GB RAM + 30 GB paging file | **64 GB System RAM** |
+| **Graphics Card (GPU)** | DirectX 12 GPU with Shader Model 6.6 & Mesh Shaders (12 GB VRAM) | **AMD Radeon RX 7900 XTX (24 GB VRAM)** or higher |
+| **Storage** | Fast SSD (NVMe recommended) | PCIe 4.0 NVMe SSD |
 
 ---
 
-## 🛡️ Aviso Legal y Cumplimiento de Políticas (Legal Disclaimer)
+## 🛡️ Legal Disclaimer & Policy Compliance
 
-Este proyecto es un software independiente de código abierto publicado bajo la licencia **GNU General Public License v3.0**.
+This project is an independent open-source software project licensed under the **GNU General Public License v3.0**.
 
-- **Sin Afiliación:** Este proyecto no está respaldado, patrocinado, afiliado ni vinculado de ninguna manera con Rockstar Games, Take-Two Interactive, Microsoft Corporation ni ninguna de sus marcas o subsidiarias.
-- **Sin Activos Comerciales:** Este repositorio no contiene, hospeda, distribuye ni facilita enlaces a material protegido por derechos de autor, binarios del juego ni claves de descifrado.
-- **Propósito de Interoperabilidad:** Se trata de una interfaz gráfica desarrollada de forma aislada (*clean-room*) que actúa como orquestador externo de configuraciones sobre capas de compatibilidad de código abierto para fines de investigación técnica e interoperabilidad de software legítimo.
+- **No Affiliation:** This project is not affiliated with, endorsed by, sponsored by, or associated with Rockstar Games, Take-Two Interactive, Microsoft Corporation, or any of their subsidiaries.
+- **No Commercial Assets:** This repository does not contain, distribute, or link to copyrighted game files, binaries, or encryption keys.
+- **Interoperability Purpose:** Developed as a clean-room external frontend orchestrating open-source compatibility layers for technical research and legitimate software interoperability.
 
 ---
 
 <div align="center">
 
-**¿Te resulta útil el proyecto? ¡Déjanos una ⭐ estrella en GitHub para apoyar el desarrollo continuo!**
+**Find this project helpful? Leave a ⭐ Star on GitHub to support ongoing development!**
 
-[Subir al inicio](#-victory-launcher--manager) • [Ver Releases](../../releases) • [Reportar un Error](../../issues)
+[Back to Top](#-victory-launcher--manager) • [Releases](../../releases) • [Report Issue](../../issues)
 
 </div>
