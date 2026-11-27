@@ -9,10 +9,10 @@
 
 <br/>
 
-[![GitHub Release](https://img.shields.io/github/v/release/your-username/victory-launcher?include_prereleases&color=7c3aed&style=for-the-badge&logo=github)](../../releases)
+[![Latest Release](https://img.shields.io/badge/Release-v0.1.0--preview-7c3aed?style=for-the-badge&logo=github)](https://github.com/chemokita13/victory-launcher/releases)
 [![Platform](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
 [![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ec4899?style=for-the-badge&logo=directx)](https://developer.microsoft.com)
-[![Zero Terminal](https://img.shields.io/badge/Uso-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](../../releases)
+[![Zero Terminal](https://img.shields.io/badge/Uso-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](https://github.com/chemokita13/victory-launcher/releases)
 [![License: GPL v3](https://img.shields.io/badge/Licencia-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -30,8 +30,8 @@ No necesitas instalar Rust, ni Visual Studio, ni Python. Solo descarga y ejecuta
 
 | Versión | Enlace de Descarga | Descripción |
 | :--- | :---: | :--- |
-| **Instalador de Windows** | [**⬇️ Descargar VIctory-Launcher-Setup-x64.exe**](../../releases/latest) | Instalación guiada en un clic con accesos directos. |
-| **Versión Portable (.zip)** | [**📦 Descargar VIctory-Launcher-Portable-x64.zip**](../../releases/latest) | Sin instalación. Descomprimir en cualquier carpeta y ejecutar. |
+| **Instalador de Windows** | [**⬇️ Descargar VIctory-Launcher-Setup-x64.exe**](https://github.com/chemokita13/victory-launcher/releases) | Instalación guiada en un clic con accesos directos. |
+| **Versión Portable (.zip)** | [**📦 Descargar VIctory-Launcher-Portable-x64.zip**](https://github.com/chemokita13/victory-launcher/releases) | Sin instalación. Descomprimir en cualquier carpeta y ejecutar. |
 
 ---
 
@@ -75,7 +75,7 @@ La capa de compatibilidad **VIctory** permite ejecutar código de títulos de Xb
 ## 🚀 Inicio Rápido en 3 Pasos (Guía para Principiantes)
 
 ### 1️⃣ Paso 1: Descarga la aplicación
-Descarga el instalador o la versión portable desde la sección de [Releases](../../releases/latest).
+Descarga el instalador o la versión portable desde la sección de [Releases](https://github.com/chemokita13/victory-launcher/releases).
 
 ### 2️⃣ Paso 2: Selecciona la carpeta de tu juego
 Abre **VIctory Launcher**. En la pestaña principal, pulsa sobre **"Ubicación del Volcado"** y selecciona la carpeta donde tienes extraído tu juego legal de Xbox Series.
@@ -177,6 +177,6 @@ Este proyecto es un software independiente de código abierto publicado bajo la 
 
 **¿Te resulta útil el proyecto? ¡Déjanos una ⭐ estrella en GitHub para apoyar el desarrollo continuo!**
 
-[Subir al inicio](#-victory-launcher--manager) • [Ver Releases](../../releases) • [Reportar un Error](../../issues)
+[Subir al inicio](#-victory-launcher--manager) • [Ver Releases](https://github.com/chemokita13/victory-launcher/releases) • [Reportar un Error](https://github.com/chemokita13/victory-launcher/issues)
 
 </div>

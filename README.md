@@ -9,10 +9,10 @@
 
 <br/>
 
-[![GitHub Release](https://img.shields.io/github/v/release/your-username/victory-launcher?include_prereleases&color=7c3aed&style=for-the-badge&logo=github)](../../releases)
+[![Latest Release](https://img.shields.io/badge/Release-v0.1.0--preview-7c3aed?style=for-the-badge&logo=github)](https://github.com/chemokita13/victory-launcher/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0078d4?style=for-the-badge&logo=windows)](https://microsoft.com/windows)
 [![DirectX 12](https://img.shields.io/badge/DirectX-12%20Ultimate%20(SM%206.6)-ec4899?style=for-the-badge&logo=directx)](https://developer.microsoft.com)
-[![Zero Terminal](https://img.shields.io/badge/Experience-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](../../releases)
+[![Zero Terminal](https://img.shields.io/badge/Experience-0%20Terminal%20(1--Click)-10b981?style=for-the-badge)](https://github.com/chemokita13/victory-launcher/releases)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-3b82f6?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -30,8 +30,8 @@ No need to install Rust, Visual Studio, or Python. Just download and play:
 
 | Package | Download Link | Description |
 | :--- | :---: | :--- |
-| **Windows Installer** | [**⬇️ Download VIctory-Launcher-Setup-x64.exe**](../../releases/latest) | 1-Click installer with desktop shortcuts. |
-| **Portable Version (.zip)** | [**📦 Download VIctory-Launcher-Portable-x64.zip**](../../releases/latest) | No installation required. Unzip anywhere and launch. |
+| **Windows Installer** | [**⬇️ Download VIctory-Launcher-Setup-x64.exe**](https://github.com/chemokita13/victory-launcher/releases) | 1-Click installer with desktop shortcuts. |
+| **Portable Version (.zip)** | [**📦 Download VIctory-Launcher-Portable-x64.zip**](https://github.com/chemokita13/victory-launcher/releases) | No installation required. Unzip anywhere and launch. |
 
 ---
 
@@ -75,7 +75,7 @@ The underlying **VIctory** compatibility layer natively executes Xbox Series x86
 ## 🚀 Quick Start in 3 Steps (Beginner's Guide)
 
 ### 1️⃣ Step 1: Download the application
-Download the installer or portable `.zip` from the [Releases](../../releases/latest) page.
+Download the installer or portable `.zip` from the [Releases](https://github.com/chemokita13/victory-launcher/releases) page.
 
 ### 2️⃣ Step 2: Select your game folder
 Launch **VIctory Launcher**. On the Dashboard, browse to your decrypted Xbox Series game folder.
@@ -177,6 +177,6 @@ This project is an independent open-source software project licensed under the *
 
 **Find this project helpful? Leave a ⭐ Star on GitHub to support ongoing development!**
 
-[Back to Top](#-victory-launcher--manager) • [Releases](../../releases) • [Report Issue](../../issues)
+[Back to Top](#-victory-launcher--manager) • [Releases](https://github.com/chemokita13/victory-launcher/releases) • [Report Issue](https://github.com/chemokita13/victory-launcher/issues)
 
 </div>
