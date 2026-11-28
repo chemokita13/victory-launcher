@@ -134,27 +134,49 @@ fn query_cpu_brand() -> String {
 fn query_primary_gpu() -> (String, f64) {
     #[cfg(windows)]
     {
-        use std::process::Command;
-        // PowerShell command to query real 64-bit qwMemorySize and filter virtual adapters (Parsec, etc.)
-        let ps_code = r#"& {
-            $g = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*' -ErrorAction SilentlyContinue |
-                Where-Object { $_.DriverDesc -and $_.DriverDesc -notmatch 'Parsec|Virtual|Basic|Miracast|RDP|Remote' } |
-                ForEach-Object {
-                    $b = if ($_.'HardwareInformation.qwMemorySize') { [uint64]$_.'HardwareInformation.qwMemorySize' } else { [uint64]$_.'HardwareInformation.MemorySize' };
-                    [PSCustomObject]@{ Name = $_.DriverDesc; RAM = $b }
-                } | Sort-Object RAM -Descending | Select-Object -First 1;
-            if ($g) { $g | ConvertTo-Json -Compress }
-        }"#;
+        use windows::Win32::Graphics::Dxgi::{
+            CreateDXGIFactory1, IDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE,
+        };
 
-        if let Ok(output) = Command::new("powershell")
-            .args(["-NoProfile", "-Command", ps_code])
-            .output()
-        {
-            let text = String::from_utf8_lossy(&output.stdout);
-            if let Some((name, vram_bytes)) = parse_gpu_json(&text) {
-                let vram_gb = vram_bytes as f64 / (1024.0 * 1024.0 * 1024.0);
-                if !name.is_empty() && vram_gb > 0.0 {
-                    return (name, vram_gb);
+        unsafe {
+            if let Ok(factory) = CreateDXGIFactory1::<IDXGIFactory1>() {
+                let mut best_name = String::new();
+                let mut best_vram_bytes: usize = 0;
+                let mut adapter_index = 0;
+
+                while let Ok(adapter) = factory.EnumAdapters1(adapter_index) {
+                    adapter_index += 1;
+                    if let Ok(desc) = adapter.GetDesc1() {
+                        // Skip software renderers (Microsoft Basic Render Driver, etc.)
+                        if (desc.Flags & (DXGI_ADAPTER_FLAG_SOFTWARE.0 as u32)) != 0 {
+                            continue;
+                        }
+
+                        let raw_name = String::from_utf16_lossy(&desc.Description);
+                        let name = raw_name.trim_matches('\0').trim().to_string();
+
+                        // Filter out virtual/remote display adapters (Parsec, Virtual, RDP)
+                        let lower = name.to_lowercase();
+                        if lower.contains("parsec")
+                            || lower.contains("virtual")
+                            || lower.contains("remote")
+                            || lower.contains("basic")
+                            || lower.contains("miracast")
+                        {
+                            continue;
+                        }
+
+                        let vram = desc.DedicatedVideoMemory;
+                        if vram > best_vram_bytes {
+                            best_vram_bytes = vram;
+                            best_name = name;
+                        }
+                    }
+                }
+
+                if !best_name.is_empty() && best_vram_bytes > 0 {
+                    let vram_gb = best_vram_bytes as f64 / (1024.0 * 1024.0 * 1024.0);
+                    return (best_name, vram_gb);
                 }
             }
         }
@@ -162,34 +184,4 @@ fn query_primary_gpu() -> (String, f64) {
     ("DirectX 12 Compatible GPU".into(), 16.0)
 }
 
-fn parse_gpu_json(s: &str) -> Option<(String, u64)> {
-    let mut name = None;
-    let mut ram = None;
 
-    if let Some(pos) = s.find("\"Name\":") {
-        let rest = &s[pos + 7..];
-        if let Some(start) = rest.find('"') {
-            let inner = &rest[start + 1..];
-            if let Some(end) = inner.find('"') {
-                name = Some(inner[..end].to_string());
-            }
-        }
-    }
-
-    if let Some(pos) = s.find("\"RAM\":") {
-        let rest = &s[pos + 6..];
-        let num_str: String = rest.trim_start()
-            .chars()
-            .take_while(|c| c.is_ascii_digit())
-            .collect();
-        if let Ok(num) = num_str.parse::<u64>() {
-            ram = Some(num);
-        }
-    }
-
-    match (name, ram) {
-        (Some(n), Some(r)) => Some((n, r)),
-        (Some(n), None) => Some((n, 0)),
-        _ => None,
-    }
-}

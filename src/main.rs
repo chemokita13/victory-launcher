@@ -15,6 +15,12 @@ fn main() {
     println!("  RAM: {:.1} GB (Available: {:.1} GB) | Commit: {:.1} GB", sys.total_ram_gb, sys.avail_ram_gb, sys.commit_limit_gb);
     println!("  GPU: {} | VRAM: {:.1} GB", sys.gpu_name, sys.gpu_vram_gb);
     println!("--------------------------------------------------------");
+
+    let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--probe" || a == "-p") {
+        return;
+    }
+
     println!("Launching desktop GUI manager...");
 
     if let Err(e) = server::start_server_and_open_gui() {

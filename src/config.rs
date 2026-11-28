@@ -56,6 +56,7 @@ impl Default for LauncherSettings {
     }
 }
 
+#[allow(dead_code)]
 impl LauncherSettings {
     /// Loads settings from disk or returns default if not found
     pub fn load_from_file(path: &Path) -> Self {
@@ -206,6 +207,7 @@ impl LauncherSettings {
     }
 }
 
+#[allow(dead_code)]
 fn serde_json_from_str_basic(s: &str) -> Result<LauncherSettings, ()> {
     let mut settings = LauncherSettings::default();
 

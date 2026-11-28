@@ -24,14 +24,25 @@ fn get_state() -> Arc<Mutex<ProcessState>> {
 }
 
 pub fn find_victory_executable() -> Option<PathBuf> {
-    let candidates = [
+    let mut candidates = Vec::new();
+
+    // 1. Check folder of the running launcher executable (handles shortcuts and arbitrary cwd)
+    if let Ok(current) = std::env::current_exe() {
+        if let Some(parent) = current.parent() {
+            candidates.push(parent.join("victory.exe"));
+            candidates.push(parent.join("bin").join("victory.exe"));
+        }
+    }
+
+    // 2. Relative paths from current working directory
+    candidates.extend([
         PathBuf::from("victory.exe"),
         PathBuf::from("./victory.exe"),
         PathBuf::from("../victory.exe"),
         PathBuf::from("../target/release/victory.exe"),
         PathBuf::from("../target/diag/victory.exe"),
         PathBuf::from("bin/victory.exe"),
-    ];
+    ]);
 
     for c in &candidates {
         if c.exists() && c.is_file() {
